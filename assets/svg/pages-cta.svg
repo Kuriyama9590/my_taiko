@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110"
+  role="img" aria-labelledby="title desc">
+<title id="title">进入夜祭互动鼓台</title><desc id="desc">夜祭互动鼓台 · 676 张谱面星图</desc>
+<defs>
+<linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
+  <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
+</linearGradient>
+<linearGradient id="metal" x2="1" y2=".3">
+  <stop stop-color="#92603d"/><stop offset=".27" stop-color="#f5d393"/>
+  <stop offset=".58" stop-color="#b18153"/><stop offset="1" stop-color="#e9b75b"/>
+</linearGradient>
+<linearGradient id="verm" x2=".86" y2=".54">
+  <stop stop-color="#701e32"/><stop offset=".32" stop-color="#f67451"/>
+  <stop offset=".61" stop-color="#ef474b"/><stop offset="1" stop-color="#81233a"/>
+</linearGradient>
+<pattern id="waves" width="48" height="24" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#718794" stroke-width=".85">
+    <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
+  </g>
+</pattern>
+</defs>
+<style>
+text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
+.serif { font-family: 'Songti SC','Noto Serif CJK SC','SimSun',serif; font-weight: 700 }
+.digits { font-family: Bahnschrift,'DIN Alternate','Segoe UI','Microsoft YaHei',sans-serif; font-weight: 600 }
+.sway { animation: sway 4.8s ease-in-out infinite alternate }
+.petal { animation: drift 5s ease-in-out infinite alternate }
+.ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
+.march { animation: march 4s linear infinite }
+.glint { animation: glint 5s ease-in-out infinite alternate }
+.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+@keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
+@keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
+@keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
+@keyframes march { to { transform:translateX(80px) } }
+@keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
+@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .motion-only { display:none }
+}
+</style>
+<rect width="1200" height="110" rx="12" fill="url(#night)"/>
+<rect x="1.5" y="1.5" width="1197" height="107" rx="11" fill="none" stroke="#ac8859" stroke-opacity=".65"/>
+
+<path d="M705 106l113 -102h374v102Z" fill="url(#waves)" opacity=".16"/>
+<rect x="10" y="9" width="1180" height="92" rx="7" stroke="url(#metal)" fill="none"/>
+<rect class="glint" x="10" y="9" width="1180" height="92" rx="7" stroke="#ed775b" stroke-width="2" stroke-dasharray="135 650" fill="none"/>
+<g transform="translate(66 55)"><circle r="30" class="ripple" stroke="#e1a264" fill="none"/>
+  <circle r="24" fill="url(#verm)" stroke="#ebbd82" stroke-width="1.5"/>
+  <circle r="18.5" fill="none" stroke="#f8d7a6" stroke-width="1.5"/>
+  <circle class="motion-only" r="25" fill="none" stroke="#ef9a80" opacity="0">
+    <animate attributeName="r" values="24;33;33" keyTimes="0;.65;1" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".7;0;0" keyTimes="0;.65;1" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <path d="M-4 -10L9 0L-4 10Z" fill="#fff1d3"/>
+</g>
+<text x="119" y="72" font-size="43" fill="#f8edda" text-anchor="start" class="serif" style="">进入夜祭互动鼓台</text>
+<text x="714" y="66" font-size="24" fill="#e1caa2" text-anchor="start" class="" style="">676 张谱面星图</text>
+<path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

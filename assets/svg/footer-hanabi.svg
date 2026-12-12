@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140"
+  role="img" aria-labelledby="title desc">
+<title id="title">夜祭花火</title><desc id="desc">成绩更新至 2026-12-11。</desc>
+<defs>
+<linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
+  <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
+</linearGradient>
+<linearGradient id="metal" x2="1" y2=".3">
+  <stop stop-color="#92603d"/><stop offset=".27" stop-color="#f5d393"/>
+  <stop offset=".58" stop-color="#b18153"/><stop offset="1" stop-color="#e9b75b"/>
+</linearGradient>
+<linearGradient id="verm" x2=".86" y2=".54">
+  <stop stop-color="#701e32"/><stop offset=".32" stop-color="#f67451"/>
+  <stop offset=".61" stop-color="#ef474b"/><stop offset="1" stop-color="#81233a"/>
+</linearGradient>
+<pattern id="waves" width="48" height="24" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#718794" stroke-width=".85">
+    <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
+  </g>
+</pattern>
+</defs>
+<style>
+text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
+.serif { font-family: 'Songti SC','Noto Serif CJK SC','SimSun',serif; font-weight: 700 }
+.digits { font-family: Bahnschrift,'DIN Alternate','Segoe UI','Microsoft YaHei',sans-serif; font-weight: 600 }
+.sway { animation: sway 4.8s ease-in-out infinite alternate }
+.petal { animation: drift 5s ease-in-out infinite alternate }
+.ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
+.march { animation: march 4s linear infinite }
+.glint { animation: glint 5s ease-in-out infinite alternate }
+.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+@keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
+@keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
+@keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
+@keyframes march { to { transform:translateX(80px) } }
+@keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
+@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .motion-only { display:none }
+}
+</style>
+<rect width="1200" height="140" rx="12" fill="url(#night)"/>
+<rect x="1.5" y="1.5" width="1197" height="137" rx="11" fill="none" stroke="#ac8859" stroke-opacity=".65"/>
+
+<path d="M6 134v-12q300 -49 540 7q212 -34 649 -24v29Z" fill="url(#waves)" opacity=".24"/>
+<g transform="translate(139 74)"><g class="burst" style="animation-delay:-0.6s" fill="none" stroke="#ecb475" stroke-width="1.8" stroke-linecap="round"><path d="M11.5 0.0L48.0 0.0"/><circle cx="54.0" cy="0.0" r="1" fill="#ecb475"/><path d="M11.0 3.6L32.9 10.7"/><circle cx="38.6" cy="12.5" r="1" fill="#ecb475"/><path d="M9.3 6.8L38.8 28.2"/><circle cx="43.7" cy="31.7" r="1" fill="#ecb475"/><path d="M6.8 9.3L20.3 28.0"/><circle cx="23.8" cy="32.8" r="1" fill="#ecb475"/><path d="M3.6 11.0L14.8 45.7"/><circle cx="16.7" cy="51.4" r="1" fill="#ecb475"/><path d="M0.0 11.5L0.0 34.6"/><circle cx="0.0" cy="40.6" r="1" fill="#ecb475"/><path d="M-3.6 11.0L-14.8 45.7"/><circle cx="-16.7" cy="51.4" r="1" fill="#ecb475"/><path d="M-6.8 9.3L-20.3 28.0"/><circle cx="-23.8" cy="32.8" r="1" fill="#ecb475"/><path d="M-9.3 6.8L-38.8 28.2"/><circle cx="-43.7" cy="31.7" r="1" fill="#ecb475"/><path d="M-11.0 3.6L-32.9 10.7"/><circle cx="-38.6" cy="12.5" r="1" fill="#ecb475"/><path d="M-11.5 0.0L-48.0 0.0"/><circle cx="-54.0" cy="0.0" r="1" fill="#ecb475"/><path d="M-11.0 -3.6L-32.9 -10.7"/><circle cx="-38.6" cy="-12.5" r="1" fill="#ecb475"/><path d="M-9.3 -6.8L-38.8 -28.2"/><circle cx="-43.7" cy="-31.7" r="1" fill="#ecb475"/><path d="M-6.8 -9.3L-20.3 -28.0"/><circle cx="-23.8" cy="-32.8" r="1" fill="#ecb475"/><path d="M-3.6 -11.0L-14.8 -45.7"/><circle cx="-16.7" cy="-51.4" r="1" fill="#ecb475"/><path d="M-0.0 -11.5L-0.0 -34.6"/><circle cx="-0.0" cy="-40.6" r="1" fill="#ecb475"/><path d="M3.6 -11.0L14.8 -45.7"/><circle cx="16.7" cy="-51.4" r="1" fill="#ecb475"/><path d="M6.8 -9.3L20.3 -28.0"/><circle cx="23.8" cy="-32.8" r="1" fill="#ecb475"/><path d="M9.3 -6.8L38.8 -28.2"/><circle cx="43.7" cy="-31.7" r="1" fill="#ecb475"/><path d="M11.0 -3.6L32.9 -10.7"/><circle cx="38.6" cy="-12.5" r="1" fill="#ecb475"/></g></g><g transform="translate(236 48)"><g class="burst" style="animation-delay:-2.4s" fill="none" stroke="#ef857e" stroke-width="1.8" stroke-linecap="round"><path d="M4.8 0.0L20.0 0.0"/><circle cx="26.0" cy="0.0" r="1" fill="#ef857e"/><path d="M4.6 1.5L13.7 4.4"/><circle cx="19.4" cy="6.3" r="1" fill="#ef857e"/><path d="M3.9 2.8L16.2 11.8"/><circle cx="21.0" cy="15.3" r="1" fill="#ef857e"/><path d="M2.8 3.9L8.5 11.6"/><circle cx="12.0" cy="16.5" r="1" fill="#ef857e"/><path d="M1.5 4.6L6.2 19.0"/><circle cx="8.0" cy="24.7" r="1" fill="#ef857e"/><path d="M0.0 4.8L0.0 14.4"/><circle cx="0.0" cy="20.4" r="1" fill="#ef857e"/><path d="M-1.5 4.6L-6.2 19.0"/><circle cx="-8.0" cy="24.7" r="1" fill="#ef857e"/><path d="M-2.8 3.9L-8.5 11.6"/><circle cx="-12.0" cy="16.5" r="1" fill="#ef857e"/><path d="M-3.9 2.8L-16.2 11.8"/><circle cx="-21.0" cy="15.3" r="1" fill="#ef857e"/><path d="M-4.6 1.5L-13.7 4.4"/><circle cx="-19.4" cy="6.3" r="1" fill="#ef857e"/><path d="M-4.8 0.0L-20.0 0.0"/><circle cx="-26.0" cy="0.0" r="1" fill="#ef857e"/><path d="M-4.6 -1.5L-13.7 -4.4"/><circle cx="-19.4" cy="-6.3" r="1" fill="#ef857e"/><path d="M-3.9 -2.8L-16.2 -11.8"/><circle cx="-21.0" cy="-15.3" r="1" fill="#ef857e"/><path d="M-2.8 -3.9L-8.5 -11.6"/><circle cx="-12.0" cy="-16.5" r="1" fill="#ef857e"/><path d="M-1.5 -4.6L-6.2 -19.0"/><circle cx="-8.0" cy="-24.7" r="1" fill="#ef857e"/><path d="M-0.0 -4.8L-0.0 -14.4"/><circle cx="-0.0" cy="-20.4" r="1" fill="#ef857e"/><path d="M1.5 -4.6L6.2 -19.0"/><circle cx="8.0" cy="-24.7" r="1" fill="#ef857e"/><path d="M2.8 -3.9L8.5 -11.6"/><circle cx="12.0" cy="-16.5" r="1" fill="#ef857e"/><path d="M3.9 -2.8L16.2 -11.8"/><circle cx="21.0" cy="-15.3" r="1" fill="#ef857e"/><path d="M4.6 -1.5L13.7 -4.4"/><circle cx="19.4" cy="-6.3" r="1" fill="#ef857e"/></g></g>
+<g transform="translate(1004 54)"><g class="burst" style="animation-delay:-1.7s" fill="none" stroke="#efa482" stroke-width="1.8" stroke-linecap="round"><path d="M9.1 0.0L38.0 0.0"/><circle cx="44.0" cy="0.0" r="1" fill="#efa482"/><path d="M8.7 2.8L26.0 8.5"/><circle cx="31.7" cy="10.3" r="1" fill="#efa482"/><path d="M7.4 5.4L30.7 22.3"/><circle cx="35.6" cy="25.9" r="1" fill="#efa482"/><path d="M5.4 7.4L16.1 22.1"/><circle cx="19.6" cy="27.0" r="1" fill="#efa482"/><path d="M2.8 8.7L11.7 36.1"/><circle cx="13.6" cy="41.8" r="1" fill="#efa482"/><path d="M0.0 9.1L0.0 27.4"/><circle cx="0.0" cy="33.4" r="1" fill="#efa482"/><path d="M-2.8 8.7L-11.7 36.1"/><circle cx="-13.6" cy="41.8" r="1" fill="#efa482"/><path d="M-5.4 7.4L-16.1 22.1"/><circle cx="-19.6" cy="27.0" r="1" fill="#efa482"/><path d="M-7.4 5.4L-30.7 22.3"/><circle cx="-35.6" cy="25.9" r="1" fill="#efa482"/><path d="M-8.7 2.8L-26.0 8.5"/><circle cx="-31.7" cy="10.3" r="1" fill="#efa482"/><path d="M-9.1 0.0L-38.0 0.0"/><circle cx="-44.0" cy="0.0" r="1" fill="#efa482"/><path d="M-8.7 -2.8L-26.0 -8.5"/><circle cx="-31.7" cy="-10.3" r="1" fill="#efa482"/><path d="M-7.4 -5.4L-30.7 -22.3"/><circle cx="-35.6" cy="-25.9" r="1" fill="#efa482"/><path d="M-5.4 -7.4L-16.1 -22.1"/><circle cx="-19.6" cy="-27.0" r="1" fill="#efa482"/><path d="M-2.8 -8.7L-11.7 -36.1"/><circle cx="-13.6" cy="-41.8" r="1" fill="#efa482"/><path d="M-0.0 -9.1L-0.0 -27.4"/><circle cx="-0.0" cy="-33.4" r="1" fill="#efa482"/><path d="M2.8 -8.7L11.7 -36.1"/><circle cx="13.6" cy="-41.8" r="1" fill="#efa482"/><path d="M5.4 -7.4L16.1 -22.1"/><circle cx="19.6" cy="-27.0" r="1" fill="#efa482"/><path d="M7.4 -5.4L30.7 -22.3"/><circle cx="35.6" cy="-25.9" r="1" fill="#efa482"/><path d="M8.7 -2.8L26.0 -8.5"/><circle cx="31.7" cy="-10.3" r="1" fill="#efa482"/></g></g><g transform="translate(1085 87)"><g class="burst" style="animation-delay:-0.3s" fill="none" stroke="#86cfc8" stroke-width="1.8" stroke-linecap="round"><path d="M5.3 0.0L22.0 0.0"/><circle cx="28.0" cy="0.0" r="1" fill="#86cfc8"/><path d="M5.0 1.6L15.1 4.9"/><circle cx="20.8" cy="6.7" r="1" fill="#86cfc8"/><path d="M4.3 3.1L17.8 12.9"/><circle cx="22.7" cy="16.5" r="1" fill="#86cfc8"/><path d="M3.1 4.3L9.3 12.8"/><circle cx="12.8" cy="17.7" r="1" fill="#86cfc8"/><path d="M1.6 5.0L6.8 20.9"/><circle cx="8.7" cy="26.6" r="1" fill="#86cfc8"/><path d="M0.0 5.3L0.0 15.8"/><circle cx="0.0" cy="21.8" r="1" fill="#86cfc8"/><path d="M-1.6 5.0L-6.8 20.9"/><circle cx="-8.7" cy="26.6" r="1" fill="#86cfc8"/><path d="M-3.1 4.3L-9.3 12.8"/><circle cx="-12.8" cy="17.7" r="1" fill="#86cfc8"/><path d="M-4.3 3.1L-17.8 12.9"/><circle cx="-22.7" cy="16.5" r="1" fill="#86cfc8"/><path d="M-5.0 1.6L-15.1 4.9"/><circle cx="-20.8" cy="6.7" r="1" fill="#86cfc8"/><path d="M-5.3 0.0L-22.0 0.0"/><circle cx="-28.0" cy="0.0" r="1" fill="#86cfc8"/><path d="M-5.0 -1.6L-15.1 -4.9"/><circle cx="-20.8" cy="-6.7" r="1" fill="#86cfc8"/><path d="M-4.3 -3.1L-17.8 -12.9"/><circle cx="-22.7" cy="-16.5" r="1" fill="#86cfc8"/><path d="M-3.1 -4.3L-9.3 -12.8"/><circle cx="-12.8" cy="-17.7" r="1" fill="#86cfc8"/><path d="M-1.6 -5.0L-6.8 -20.9"/><circle cx="-8.7" cy="-26.6" r="1" fill="#86cfc8"/><path d="M-0.0 -5.3L-0.0 -15.8"/><circle cx="-0.0" cy="-21.8" r="1" fill="#86cfc8"/><path d="M1.6 -5.0L6.8 -20.9"/><circle cx="8.7" cy="-26.6" r="1" fill="#86cfc8"/><path d="M3.1 -4.3L9.3 -12.8"/><circle cx="12.8" cy="-17.7" r="1" fill="#86cfc8"/><path d="M4.3 -3.1L17.8 -12.9"/><circle cx="22.7" cy="-16.5" r="1" fill="#86cfc8"/><path d="M5.0 -1.6L15.1 -4.9"/><circle cx="20.8" cy="-6.7" r="1" fill="#86cfc8"/></g></g>
+<g class="motion-only" fill="#ffdfa1"><circle cx="139" cy="74" r="2"/><circle cx="1004" cy="54" r="1.5"/>
+  <animate attributeName="opacity" values=".25;.95;.25" dur="3s" repeatCount="indefinite"/>
+</g>
+<text x="600" y="72" font-size="34" fill="#f8edda" text-anchor="middle" class="serif" style="letter-spacing:4px">太鼓成绩日志</text>
+<text x="600" y="105" font-size="18" fill="#dfcba8" text-anchor="middle" class="" style="">成绩记录更新至  2026-12-11</text>
+<path d="M339 68h69m384 0h69" stroke="url(#metal)" stroke-width="1.5"/>
+<path d="M418 68l5 -4l5 4l-5 4ZM772 68l5 -4l5 4l-5 4Z" fill="#dba96d"/>
+</svg>

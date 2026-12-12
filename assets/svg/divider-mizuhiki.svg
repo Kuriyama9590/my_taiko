@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="44" viewBox="0 0 1200 44"
+  role="img" aria-labelledby="title desc">
+<title id="title">金红水引</title><desc id="desc">金线与朱线交编成菱结。</desc>
+<defs>
+<linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
+  <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
+</linearGradient>
+<linearGradient id="metal" x2="1" y2=".3">
+  <stop stop-color="#92603d"/><stop offset=".27" stop-color="#f5d393"/>
+  <stop offset=".58" stop-color="#b18153"/><stop offset="1" stop-color="#e9b75b"/>
+</linearGradient>
+<linearGradient id="verm" x2=".86" y2=".54">
+  <stop stop-color="#701e32"/><stop offset=".32" stop-color="#f67451"/>
+  <stop offset=".61" stop-color="#ef474b"/><stop offset="1" stop-color="#81233a"/>
+</linearGradient>
+<pattern id="waves" width="48" height="24" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#718794" stroke-width=".85">
+    <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
+  </g>
+</pattern>
+</defs>
+<style>
+text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
+.serif { font-family: 'Songti SC','Noto Serif CJK SC','SimSun',serif; font-weight: 700 }
+.digits { font-family: Bahnschrift,'DIN Alternate','Segoe UI','Microsoft YaHei',sans-serif; font-weight: 600 }
+.sway { animation: sway 4.8s ease-in-out infinite alternate }
+.petal { animation: drift 5s ease-in-out infinite alternate }
+.ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
+.march { animation: march 4s linear infinite }
+.glint { animation: glint 5s ease-in-out infinite alternate }
+.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+@keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
+@keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
+@keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
+@keyframes march { to { transform:translateX(80px) } }
+@keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
+@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .motion-only { display:none }
+}
+</style>
+<rect width="1200" height="44" rx="12" fill="url(#night)"/>
+<rect x="1.5" y="1.5" width="1197" height="41" rx="11" fill="none" stroke="#ac8859" stroke-opacity=".65"/>
+
+<g stroke-width="1.6" fill="none"><path transform="translate(0 -2)" stroke="#a96551" d="M10 27C172 27 310 13 440 22S535 32 559 22L586 8Q594 5 601 12L622 31Q629 38 638 31L647 24C699 8 746 19 794 22S1015 29 1190 16"/><path transform="translate(0 0)" stroke="#ffd78e" d="M10 27C172 27 310 13 440 22S535 32 559 22L586 8Q594 5 601 12L622 31Q629 38 638 31L647 24C699 8 746 19 794 22S1015 29 1190 16"/><path transform="translate(0 2)" stroke="#d79854" d="M10 27C172 27 310 13 440 22S535 32 559 22L586 8Q594 5 601 12L622 31Q629 38 638 31L647 24C699 8 746 19 794 22S1015 29 1190 16"/><path transform="translate(0 -2)" stroke="#88394c" d="M10 16C172 16 348 35 455 24S537 12 558 21L587 35Q594 38 601 31L622 12Q630 5 637 12L646 19C694 34 750 25 794 22S1015 15 1190 27"/><path transform="translate(0 0)" stroke="#f4716a" d="M10 16C172 16 348 35 455 24S537 12 558 21L587 35Q594 38 601 31L622 12Q630 5 637 12L646 19C694 34 750 25 794 22S1015 15 1190 27"/><path transform="translate(0 2)" stroke="#bc4e55" d="M10 16C172 16 348 35 455 24S537 12 558 21L587 35Q594 38 601 31L622 12Q630 5 637 12L646 19C694 34 750 25 794 22S1015 15 1190 27"/></g>
+<path class="glint" d="M22 27Q169 26 290 21M924 23Q1077 24 1178 17" stroke="#fff0c7" stroke-width="1.5"
+      stroke-dasharray="15 125" fill="none"/>
+<path d="M604 22l8 -7l8 7l-8 7Z" fill="#182238" stroke="#eec98a" stroke-width="1.5"/>
+<circle class="motion-only" cx="612" cy="22" r="1.7" fill="#ffdfa0">
+  <animate attributeName="opacity" values=".1;.85;.1" dur="4s" repeatCount="indefinite"/>
+</circle>
+</svg>

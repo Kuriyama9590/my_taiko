@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0e1a">
+  <meta name="description" content="太鼓达人的个人出勤记录。敲响夜祭鼓台，回看能力成长，寻找下一张想打的谱面。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ef514b'/%3E%3Ccircle cx='20' cy='20' r='14' stroke='%23fff1d9' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+  <title>太鼓成绩日志 · 夜祭鼓台</title>
+</head>
+<body>
+  <a class="skip" href="#stage">跳到鼓台</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-drum" viewBox="0 0 32 32"><ellipse cx="16" cy="12" rx="10.5" ry="5.5"/><path d="M5.5 12v7c0 7.3 21 7.3 21 0v-7M10 17v4m6-3v5m6-6v4M8 2l8 7m9-8-6 7"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m13 3 2.1 6.3L21 12l-5.9 2.7L13 21l-2.1-6.3L5 12l5.9-2.7zM5 3v4M3 5h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 6 6"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 7 5 4 4-7 4 7 5-4-2 11H5zM6 21h12"/></symbol>
+  </svg>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <header class="site-header"><div class="wrap header-row">
+    <a href="#stage" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-drum"/></svg></span>太鼓成绩日志</a>
+    <nav aria-label="主导航"><a href="#stage">鼓台</a><a href="#history">成绩</a><a href="#atlas">谱面库</a></nav>
+    <div class="switches">
+      <button id="fx" title="切换特效强度"><svg class="icon"><use href="#i-spark"/></svg><span>特效 · 柔</span></button>
+      <button id="sound" title="切换鼓声音效" aria-pressed="false"><svg class="icon"><use href="#i-audio"/></svg><span>音效 · 关</span></button>
+    </div>
+  </div></header>
+  <main>
+    <section id="stage" class="stage" aria-labelledby="stage-title">
+      <div class="festival-scene" aria-hidden="true"><div class="sky-rays"></div><div class="moon-orbit"></div><div class="wave-bank"></div><div class="sakura-branch"></div></div>
+      <div class="wrap stage-grid">
+        <div class="stage-copy">
+          <div class="stage-mark"><span class="sun"></span> 太鼓の達人 <i></i> 个人成绩簿</div>
+          <h1 id="stage-title">夜祭鼓台</h1>
+          <p class="intro">落槌入拍，敲响今夜的第一声鼓。</p>
+          <div class="mode-bar" aria-label="演奏模式"><button id="free" aria-pressed="true">自由击鼓</button><button id="challenge" aria-pressed="false">节拍挑战</button></div>
+          <div id="play-state" class="play-state" aria-live="polite">点鼓心打「咚」，点鼓边打「咔」。</div>
+          <div class="key-map"><span><i class="don-dot"></i>咚 <kbd>F</kbd><kbd>J</kbd></span><span><i class="ka-dot"></i>咔 <kbd>D</kbd><kbd>K</kbd></span></div>
+          <div id="rhythm" class="rhythm" hidden><div class="rhythm-lane" id="lane" aria-hidden="true"><i class="target"></i></div><button id="start-challenge">开始挑战</button></div>
+        </div>
+        <div class="instrument" id="instrument">
+          <div class="lantern lantern-left" aria-hidden="true"></div><div class="lantern lantern-right" aria-hidden="true"></div>
+          <div class="drum-halo" aria-hidden="true"></div>
+          <div class="drum-body"><button class="drum" id="drum" aria-label="太鼓，点鼓心打咚或鼓边打咔，回车打咚">
+            <span class="drum-print" aria-hidden="true">祭</span>
+          </button><span id="judgment" class="judgment" aria-hidden="true"></span></div>
+          <div class="combo"><span class="combo-number" id="combo">0</span><span>连击</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <section id="overview" class="overview" aria-label="最新战绩"><div class="overview-lead"><span>最新战绩</span><time id="latest-date">—</time></div><div id="metrics" class="metrics"></div></section>
+      <p id="data-warning" class="notice" hidden>成绩数据暂未载入。请重新生成 data.js 后刷新页面，鼓台仍可演奏。</p>
+      <section class="chapter attendance" id="session" aria-labelledby="session-title">
+        <div class="heading"><div><p class="rubric">出勤记录</p><h2 id="session-title">最新出勤手记</h2></div><time id="session-date"></time></div>
+        <div class="session-layout"><div id="session-counts" class="session-counts"></div><ul id="milestones"></ul></div>
+      </section>
+      <section class="chapter" id="history" aria-labelledby="history-title">
+        <div class="heading"><div><p class="rubric">能力与成长</p><h2 id="history-title">鼓面六维谱</h2></div><label class="field">对比快照 <select id="snapshot"></select></label></div>
+        <div class="history-layout"><div class="radar-wrap"><svg id="radar" viewBox="0 0 450 330" role="img" aria-label="最新与选定快照的六维能力雷达图"></svg></div>
+          <div class="comparison"><div class="chart-legend"><span><i class="don-dot"></i>最新快照</span><span><i class="ka-dot"></i>对比快照</span></div><div id="dims"></div><p id="rating-diff"></p></div></div>
+      </section>
+      <section class="chapter" id="best" aria-labelledby="best-title"><div class="heading"><div><p class="rubric">单曲 Rating</p><h2 id="best-title">王牌单曲榜</h2></div><span id="best-count"></span></div><ol id="rank-list" class="rank-list"></ol><button id="more-ranks" class="outline-button" hidden aria-expanded="false">展开全部名次</button></section>
+      <section class="chapter" id="atlas" aria-labelledby="atlas-title">
+        <div class="heading"><div><p class="rubric">★9 / ★10</p><h2 id="atlas-title">谱面星图</h2></div><span id="result-count" role="status"></span></div>
+        <div class="filters"><label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="query" type="search" aria-label="搜索曲名" placeholder="搜索曲名"></label><label>星级<select id="star"><option value="">全部星级</option><option>9</option><option>10</option></select></label><label>皇冠<select id="crown"><option value="">全部皇冠</option><option value="金">金冠</option><option value="银">银冠</option><option value="虹">虹冠</option><option value="无">无冠</option></select></label><label>★10 档位<select id="tier"><option value="">全部档位</option></select></label><button id="reset" class="reset">重置</button></div>
+        <div class="atlas-layout"><div><p class="atlas-hint">每颗星对应一张谱面。点击查看，方向键可逐张浏览。</p><div id="stars" class="stars" role="group" aria-label="谱面星点"></div><div class="chart-legend atlas-legend"><span><i class="swatch gold"></i>金</span><span><i class="swatch silver"></i>银</span><span><i class="swatch rainbow"></i>虹</span><span><i class="swatch none"></i>无冠</span></div></div>
+          <aside id="song-detail" class="song-detail" aria-label="选中谱面详情" aria-live="polite"></aside></div>
+      </section>
+      <section class="chapter" id="tiers" aria-labelledby="tiers-title"><div class="heading"><div><p class="rubric">★10 通关进度</p><h2 id="tiers-title">难度分档阶梯</h2></div><span>通关 / 收录</span></div><div id="tier-list" class="tier-list"></div></section>
+      <section class="chapter" id="crowns" aria-labelledby="crowns-title"><div class="heading"><div><p class="rubric">全良与全连</p><h2 id="crowns-title">金冠荣誉墙</h2></div><span id="crown-count"></span></div><ul class="crown-wall" id="crown-wall"></ul></section>
+    </div>
+  </main>
+  <footer><div class="wrap"><span>太鼓成绩日志</span><a href="https://github.com/Kuriyama9590/my_taiko">GitHub 仓库 ↗</a><a href="#stage">回到鼓台 ↑</a></div></footer>
+  <dialog id="song-dialog" aria-label="谱面详情"><div id="dialog-song" class="song-detail"></div><form method="dialog"><button class="outline-button" autofocus>返回星图</button></form></dialog>
+</body></html>

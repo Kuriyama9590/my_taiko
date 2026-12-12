@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="44" viewBox="0 0 1200 44"
+  role="img" aria-labelledby="title desc">
+<title id="title">咚与咔</title><desc id="desc">红蓝鼓点沿轨道交替前行。</desc>
+<defs>
+<linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
+  <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
+</linearGradient>
+<linearGradient id="metal" x2="1" y2=".3">
+  <stop stop-color="#92603d"/><stop offset=".27" stop-color="#f5d393"/>
+  <stop offset=".58" stop-color="#b18153"/><stop offset="1" stop-color="#e9b75b"/>
+</linearGradient>
+<linearGradient id="verm" x2=".86" y2=".54">
+  <stop stop-color="#701e32"/><stop offset=".32" stop-color="#f67451"/>
+  <stop offset=".61" stop-color="#ef474b"/><stop offset="1" stop-color="#81233a"/>
+</linearGradient>
+<pattern id="waves" width="48" height="24" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#718794" stroke-width=".85">
+    <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
+  </g>
+</pattern>
+<clipPath id="track"><rect x="22" y="8" width="1156" height="28"/></clipPath></defs>
+<style>
+text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
+.serif { font-family: 'Songti SC','Noto Serif CJK SC','SimSun',serif; font-weight: 700 }
+.digits { font-family: Bahnschrift,'DIN Alternate','Segoe UI','Microsoft YaHei',sans-serif; font-weight: 600 }
+.sway { animation: sway 4.8s ease-in-out infinite alternate }
+.petal { animation: drift 5s ease-in-out infinite alternate }
+.ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
+.march { animation: march 4s linear infinite }
+.glint { animation: glint 5s ease-in-out infinite alternate }
+.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+@keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
+@keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
+@keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
+@keyframes march { to { transform:translateX(80px) } }
+@keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
+@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@media (prefers-reduced-motion: reduce) {
+  * { animation:none !important }
+  .motion-only { display:none }
+}
+</style>
+<rect width="1200" height="44" rx="12" fill="url(#night)"/>
+<rect x="1.5" y="1.5" width="1197" height="41" rx="11" fill="none" stroke="#ac8859" stroke-opacity=".65"/>
+
+<path d="M8 22h1184" stroke="#867c76" stroke-width="1"/>
+<g clip-path="url(#track)"><g class="march"><g transform="translate(-40 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(0 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(40 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(80 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(120 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(160 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(200 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(240 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(280 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(320 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(360 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(400 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(440 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(480 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(520 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(560 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(600 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(640 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(680 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(720 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(760 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(800 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(840 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(880 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(920 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(960 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(1000 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(1040 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(1080 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(1120 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(1160 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g><g transform="translate(1200 22)"><circle r="8.7" fill="#19273a" stroke="#f37569" stroke-width="1.4"/><circle r="5.6" fill="#f37569"/></g><g transform="translate(1240 22)"><circle r="8.7" fill="#19273a" stroke="#5cd7cd" stroke-width="1.4"/><circle r="5.6" fill="#5cd7cd"/></g></g></g>
+<path class="motion-only" d="M22 13v18" stroke="#ffe0af" stroke-width="2">
+  <animate attributeName="opacity" values=".15;.7;.15" dur="2s" repeatCount="indefinite"/>
+</path>
+<path d="M12 12v20M1188 12v20" stroke="#e4c798" stroke-width="2"/>
+</svg>
