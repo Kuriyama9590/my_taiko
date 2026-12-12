@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140"
   role="img" aria-labelledby="title desc">
-<title id="title">夜祭花火</title><desc id="desc">成绩更新至 2026-12-11。</desc>
+<title id="title">夜祭花火</title><desc id="desc">成绩更新至 2026-12-12。</desc>
 <defs>
 <linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
   <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
@@ -50,7 +50,7 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
   <animate attributeName="opacity" values=".25;.95;.25" dur="3s" repeatCount="indefinite"/>
 </g>
 <text x="600" y="72" font-size="34" fill="#f8edda" text-anchor="middle" class="serif" style="letter-spacing:4px">太鼓成绩日志</text>
-<text x="600" y="105" font-size="18" fill="#dfcba8" text-anchor="middle" class="" style="">成绩记录更新至  2026-12-11</text>
+<text x="600" y="105" font-size="18" fill="#dfcba8" text-anchor="middle" class="" style="">成绩记录更新至  2026-12-12</text>
 <path d="M339 68h69m384 0h69" stroke="url(#metal)" stroke-width="1.5"/>
 <path d="M418 68l5 -4l5 4l-5 4ZM772 68l5 -4l5 4l-5 4Z" fill="#dba96d"/>
 </svg>

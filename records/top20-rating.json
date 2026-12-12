@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-11",
-  "overall": 8.43,
-  "floor": 8.14,
+  "date": "2026-12-12",
+  "overall": 8.44,
+  "floor": 8.15,
   "entries": [
     {
       "rank": 1,
@@ -173,6 +173,20 @@
     },
     {
       "rank": 13,
+      "title": "TOKIMEKI♡DESTROYER!!",
+      "stars": 9,
+      "face": "表谱",
+      "constant": 9.4,
+      "score": 954520,
+      "good": 713,
+      "ok": 62,
+      "ng": 7,
+      "acc": 95.14,
+      "rating": 8.36,
+      "crown": "银"
+    },
+    {
+      "rank": 14,
       "title": "苍之旋律",
       "stars": 10,
       "face": "里谱",
@@ -186,7 +200,7 @@
       "crown": "银"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "title": "勇者",
       "stars": 9,
       "face": "里谱",
@@ -200,7 +214,7 @@
       "crown": "银"
     },
     {
-      "rank": 15,
+      "rank": 16,
       "title": "8OROCHI",
       "stars": 10,
       "face": "表谱",
@@ -214,7 +228,7 @@
       "crown": "银"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "title": "EXRiXiS",
       "stars": 9,
       "face": "表谱",
@@ -228,7 +242,7 @@
       "crown": "金"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "title": "VICTORIA",
       "stars": 10,
       "face": "表谱",
@@ -242,7 +256,7 @@
       "crown": "银"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "title": "Licht",
       "stars": 9,
       "face": "里谱",
@@ -256,7 +270,7 @@
       "crown": "银"
     },
     {
-      "rank": 19,
+      "rank": 20,
       "title": "恭喜毕业典礼",
       "stars": 10,
       "face": "表谱",
@@ -267,20 +281,6 @@
       "ng": 22,
       "acc": 91.22,
       "rating": 8.15,
-      "crown": "银"
-    },
-    {
-      "rank": 20,
-      "title": "无敌的HAPPINESS!(SOS团5人Ver.)",
-      "stars": 9,
-      "face": "里谱",
-      "constant": 10.0,
-      "score": 918350,
-      "good": 639,
-      "ok": 119,
-      "ng": 8,
-      "acc": 91.19,
-      "rating": 8.14,
       "crown": "银"
     }
   ]

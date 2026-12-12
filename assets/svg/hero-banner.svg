@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320"
   role="img" aria-labelledby="title desc">
-<title id="title">太鼓成绩日志</title><desc id="desc">2026-12-11 · Rating V2 8.43 · 七段</desc>
+<title id="title">太鼓成绩日志</title><desc id="desc">2026-12-12 · Rating V2 8.44 · 七段</desc>
 <defs>
 <linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
   <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
@@ -102,5 +102,5 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 </rect></g>
 <path d="M61 180H692M61 287H692" stroke="url(#metal)" stroke-opacity=".6"/>
 <path d="M200 204v64M332 204v64M508 204v64" stroke="#bfa373" opacity=".42"/>
-<text x="62" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">RATING V2</text><text x="62" y="264" font-size="38" fill="#ffe3a8" text-anchor="start" class="digits" style="">8.43</text><text x="226" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">段位</text><text x="226" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">七段</text><text x="356" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">★9 通关</text><text x="356" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">315/315</text><text x="534" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">★10 通关</text><text x="534" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">173/361</text>
+<text x="62" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">RATING V2</text><text x="62" y="264" font-size="38" fill="#ffe3a8" text-anchor="start" class="digits" style="">8.44</text><text x="226" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">段位</text><text x="226" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">七段</text><text x="356" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">★9 通关</text><text x="356" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">315/315</text><text x="534" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">★10 通关</text><text x="534" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">177/361</text>
 </svg>
