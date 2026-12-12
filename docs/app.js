@@ -284,25 +284,153 @@ function showHonors() {
   }
 }
 
+// Draw behind the stage. The opening frame catches a shell in mid-bloom.
+function setupHanabi() {
+  const sky = byId("hanabi"), ctx = sky.getContext("2d");
+  if (!ctx) return {draw() {}, clear() {}};
+  const tau = Math.PI * 2;
+  let width, height, elapsed = 0, visible = true;
+  const stars = Array.from({length:105}, () => [Math.random(), Math.random(), Math.random()*tau]);
+  const colors = [
+    ["#ff7862","#ffce7a"], ["#5cf3ed","#fff2aa"],
+    ["#ffc85d","#ff987c"], ["#ffa1cf","#f2cdff"]
+  ];
+  // Seconds from the first bloom, desktop and phone positions, radius, palette.
+  const score = [
+    [0,    .445,.32, .89,.18, .235,0],
+    [.68,  .935,.54, .12,.62, .19,1],
+    [1.55, .375,.79, .88,.77, .13,2],
+    [2.25, .54,.62,  .73,.32, .21,3],
+    [3.1,  .89,.25,  .10,.91, .22,2],
+    [3.55, .42,.29,  .84,.13, .18,1],
+    [4.65, .965,.72, .13,.58, .17,0],
+    [5.6,  .49,.42,  .9,.68,  .26,2],
+    [6.15, .35,.84,  .06,.76, .14,3],
+    [7.15, .915,.41, .83,.19, .235,1],
+    [7.95, .51,.15,  .84,.88, .16,0],
+    [8.8,  .385,.66, .12,.58, .16,2],
+    [9.35, .95,.73,  .92,.61, .19,3]
+  ];
+  function resize() {
+    width = sky.clientWidth;
+    height = sky.clientHeight;
+    const scale = Math.min(devicePixelRatio || 1, 1.5);
+    sky.width = Math.ceil(width * scale);
+    sky.height = Math.ceil(height * scale);
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineCap = "round";
+  }
+  resize();
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(sky);
+  else window.addEventListener("resize",resize);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(sky);
+  }
+
+  function glow(x,y,r,color,opacity) {
+    const light = ctx.createRadialGradient(x,y,0,x,y,r);
+    light.addColorStop(0,color);
+    light.addColorStop(1,color + "00");
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = light;
+    ctx.fillRect(x-r,y-r,2*r,2*r);
+  }
+  function shell(x,y,r,palette,t) {
+    const [outer,inner] = colors[palette];
+    if (t < 0) {
+      // Short, curved launch trail with a slowing ascent.
+      for (let i=0; i<20; i++) {
+        const u = -t + i*.015;
+        const sx = x + r*.22*u, sy = y + height*(u*u + .3*u);
+        ctx.globalAlpha = (.85-i*.04)*Math.min(1,(t+.8)*4);
+        ctx.fillStyle = i ? inner : "#fffad8";
+        ctx.fillRect(sx,sy,1.8,2.5);
+        if (!i) glow(sx,sy,10,inner,.7);
+      }
+      return;
+    }
+    const willow = palette === 2;
+    const reach = 1-Math.exp(-2.6*t);
+    const past = Math.max(.18*t,t-(willow ? .48 : .28));
+    const tail = 1-Math.exp(-2.6*past);
+    const fade = Math.max(0,1-t/2.25)*Math.min(1,t*5);
+    glow(x,y,r*(.16+reach),outer,.26*fade);
+    if (t<.48) glow(x,y,r*.29,inner,.75*(1-t/.48));
+    for (let i=0; i<78; i++) {
+      const core = i>=52;
+      const a = tau * (i + .10*Math.sin(i*7.8)) / (core ? 26 : 52) + palette;
+      const distance = r*(core ? .49 : 1)*(.92 + (palette === 3 ? .22 : .08)*Math.sin(i*13.7));
+      const dx = Math.cos(a)*distance, dy = Math.sin(a)*distance;
+      const gravity = r*((willow ? .35 : .16)+.035*Math.cos(i));
+      const sx = x + dx*reach + t*t*3, sy = y + dy*reach + gravity*t*t;
+      const color = core ? inner : outer;
+      if (i%2 === 0 && t<1.55) {
+        ctx.globalAlpha = fade*.28;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x+dx*reach*.25,y+dy*reach*.25);
+        ctx.quadraticCurveTo(x+dx*reach,y+dy*reach,sx,sy);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = fade*.85;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = core ? 1.1 : 1.55;
+      ctx.beginPath();
+      ctx.moveTo(x+dx*tail+past*past*3, y+dy*tail+gravity*past*past);
+      ctx.quadraticCurveTo(sx,y+dy*reach+gravity*past*past,sx,sy);
+      ctx.stroke();
+      ctx.globalAlpha = fade*(.72+.28*Math.cos(13*t+i*12));
+      ctx.fillStyle = i%3 ? color : "#fff6c8";
+      ctx.fillRect(sx-1,sy-1,2.4,2.4);
+      if (i%3 === 0) glow(sx,sy,5,color,ctx.globalAlpha*.65);
+    }
+  }
+  function clear() { ctx.clearRect(0,0,width,height); }
+  function draw(dt,strong) {
+    if (!visible) return;
+    elapsed += dt;
+    clear();
+    ctx.fillStyle = "#ffe9ba";
+    for (const [x,y,phase] of stars) {
+      ctx.globalAlpha = .36+.33*Math.sin(elapsed*2+phase);
+      ctx.fillRect(x*width,y*height,1.45,1.45);
+    }
+    const phone = width <= 670;
+    const radius = phone ? Math.min(width*.8,350) : Math.min(height,width*.4);
+    const time = elapsed*(strong ? 1 : .68) + .36;
+    for (const [start,x,y,mx,my,size,palette] of score) {
+      const age = (time-start+11.2)%10.4-.8;
+      if (age < -.8 || age > 2.25) continue;
+      shell((phone ? mx : x)*width,(phone ? my : y)*height,radius*size,palette,age);
+    }
+  }
+  return {draw,clear};
+}
+
 function setupAtmosphere() {
+  const hanabi = setupHanabi();
   const canvas = byId("atmosphere"), ctx = canvas.getContext("2d");
   const fx = byId("fx"), defaultTitle = fx.title;
   const labels = {soft:"柔", strong:"强", off:"关"};
-  let level = "soft";
+  let level = "strong";
   let frame = 0, lastTime = 0, width = 0, height = 0, floaters = [], sparks = [];
   function size() {
+    const previousWidth = width;
     width = window.innerWidth;
     height = window.innerHeight;
     const density = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.ceil(width * density);
     canvas.height = Math.ceil(height * density);
     ctx?.setTransform(density,0,0,density,0,0);
+    if (width !== previousWidth && frame) seed();
   }
   function seed() {
-    const number = level === "strong" ? 50 : 16;
+    const number = level === "strong" ? Math.min(115,Math.ceil(width/10)) : 16;
     floaters = Array.from({length:number},(_,i) => ({
       x:Math.random()*width, y:Math.random()*height, angle:Math.random()*7,
-      speed:10+Math.random()*16, size:1.2 + Math.random()*2.4, petal:i%3 === 0
+      speed:14+Math.random()*23, size:1.3+Math.random()*3.2, petal:i%3 === 0
     }));
   }
   function loop(time) {
@@ -312,6 +440,7 @@ function setupAtmosphere() {
     if (time - lastTime < 30) { frame = requestAnimationFrame(loop); return; }
     const dt = Math.min((time - lastTime)/1000, 0.075);
     lastTime = time;
+    hanabi.draw(dt,level === "strong");
     ctx.clearRect(0,0,width,height);
     for (const p of floaters) {
       p.angle += dt * 0.7;
@@ -319,17 +448,22 @@ function setupAtmosphere() {
       p.y += (p.petal ? p.speed : -p.speed*0.65) * dt;
       if (p.y > height+6 || p.y < -6) { p.y = p.petal ? -4 : height+4; p.x = Math.random()*width; }
       if (p.x > width+6) p.x = -4;
+      if (p.x < -6) p.x = width+4;
       ctx.save();
       ctx.translate(p.x,p.y);
       ctx.rotate(p.angle);
-      ctx.fillStyle = p.petal ? "rgba(255,175,172,.64)" : "rgba(255,201,118,.7)";
+      ctx.fillStyle = p.petal ? "rgba(255,175,172,.65)" : "rgba(255,201,118,.78)";
+      ctx.globalAlpha = p.petal ? .8 : .6+.4*Math.sin(p.angle*4);
       ctx.beginPath();
       if (p.petal) {
         const r = p.size;
+        ctx.scale(.75+.25*Math.sin(p.angle*3),1);
         ctx.moveTo(0,r*1.8);
-        ctx.bezierCurveTo(-r*2,-r*.3,-r,-r*2,0,-r);
-        ctx.bezierCurveTo(r,-r*2,r*2,-r*.3,0,r*1.8);
-      } else ctx.arc(0,0,p.size*.52,0,Math.PI*2);
+        ctx.bezierCurveTo(-r*1.6,r*.3,-r,-r,-r*.36,-r*1.55);
+        ctx.lineTo(0,-r*.9);
+        ctx.lineTo(r*.36,-r*1.55);
+        ctx.bezierCurveTo(r,-r,r*1.6,r*.3,0,r*1.8);
+      } else ctx.arc(0,0,p.size*.42,0,Math.PI*2);
       ctx.fill();
       ctx.restore();
     }
@@ -352,7 +486,7 @@ function setupAtmosphere() {
     fx.querySelector("span").textContent = "特效 · " + labels[active];
     fx.setAttribute("aria-label",fx.disabled ? fx.title : "特效强度：" + labels[active] + "，点击切换");
     cancelAnimationFrame(frame); frame = 0;
-    size(); sparks = [];
+    size(); sparks = []; hanabi.clear();
     if (ctx && !document.hidden && motionAllowed()) {
       seed();
       lastTime = performance.now();
@@ -360,7 +494,7 @@ function setupAtmosphere() {
     }
   }
   fx.addEventListener("click",() => {
-    level = {soft:"strong",strong:"off",off:"soft"}[level];
+    level = {strong:"soft",soft:"off",off:"strong"}[level];
     apply();
   });
   reducedMotion.addEventListener("change",apply);

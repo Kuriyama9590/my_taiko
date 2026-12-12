@@ -187,7 +187,7 @@ def render_js(data, path):
     return prefix + json_line(now) + ",\n" + body
 
 
-# 自包含矢量：文字与图案首帧成立，SMIL 只绘制可隐藏的附加高光。
+# 自包含矢量。静止时保留完整图案，仅隐藏需要运动才能成立的光迹。
 DEFS = """
 <linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
   <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
@@ -205,6 +205,8 @@ DEFS = """
     <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
   </g>
 </pattern>
+<radialGradient id="spark"><stop stop-color="#fff5c0"/><stop offset=".25" stop-color="#ffb459" stop-opacity=".54"/><stop offset="1" stop-color="#ff7c42" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8" fill="#ffedb0"/>
 """
 STYLE = """
 text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
@@ -215,18 +217,64 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 .ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
 .march { animation: march 4s linear infinite }
 .glint { animation: glint 5s ease-in-out infinite alternate }
-.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+.glitter { animation: twinkle 3.4s ease-in-out infinite }
 @keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
 @keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
 @keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
 @keyframes march { to { transform:translateX(80px) } }
 @keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
-@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@keyframes twinkle {
+  0%,100% {opacity:.2;transform:translateY(6px) scale(.52)}
+  42% {opacity:1;transform:translateY(-5px) scale(1.15)}
+  76% {opacity:.38;transform:translateY(-9px) scale(.7)}
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation:none !important }
   .motion-only { display:none }
 }
 """
+
+
+HANABI = """
+<style>
+.launch,.bloom,.shower { animation: ascend 5.6s ease-out var(--start) infinite }
+.bloom { animation-name: bloom }
+.shower { animation-name: shower }
+@keyframes ascend {
+  0%,100% {transform:translateY(var(--rise));opacity:0}
+  5%,15% {opacity:1}
+  19%,99% {transform:translateY(0);opacity:0}
+}
+@keyframes bloom {
+  0%,16% {transform:scale(.06);opacity:0}
+  22% {opacity:1}
+  34% {transform:scale(.96);opacity:.95}
+  61%,100% {transform:translateY(9px) scale(1.08);opacity:0}
+}
+@keyframes shower {
+  0%,19% {transform:scale(.2);opacity:0}
+  31% {transform:scale(.89);opacity:1}
+  53% {opacity:.8}
+  74%,100% {transform:translateY(17px) scale(1.08);opacity:0}
+}
+</style>
+<linearGradient id="trail" x2="0" y2="1">
+  <stop stop-color="#fff9ca"/><stop offset="1" stop-color="#ff8546" stop-opacity="0"/>
+</linearGradient>
+"""
+
+
+def stardust(x, y, width, height, count):
+    """按固定间隔错开金粉与星芒，重复构建时位置相同。"""
+    stars = []
+    for i in range(count):
+        px = x + (i * 73 + 13) % width
+        py = y + (i * 43 + 7) % height
+        shape = ('<circle r="12" fill="url(#spark)"/><use href="#star"/>'
+                 if i % 4 == 0 else '<circle r="1.7" fill="#ffd688"/>')
+        stars.append(f'<g transform="translate({px} {py})"><g class="glitter" '
+                     f'style="animation-delay:-{i * 1.37 % 3.4:.2f}s">{shape}</g></g>')
+    return "".join(stars)
 
 
 def plate(height, title, description, body, defs=""):
@@ -276,6 +324,10 @@ def drum():
   <ellipse cx="-24" rx="73" ry="77" fill="none" stroke="#be9b73" stroke-width="1.4"/>
   {''.join(studs)}
   <g transform="translate(-24 0) scale(1.35)" fill="#aa373b">{tomoe}</g>
+  <g fill="none" stroke-width="3.5">
+    <ellipse class="echo" cx="-24" rx="65" ry="68" stroke="#fff8d1"/>
+    <ellipse class="echo" cx="-24" rx="65" ry="68" stroke="#fff8d1" style="animation-delay:-1.6s"/>
+  </g>
 </g>
 <g stroke-linejoin="round" stroke="#9d734f" stroke-width="2">
   <path class="bachi" style="transform-origin:1026px 22px" d="M965 97L1021 20Q1024 16 1029 19Q1032 22 1029 26L972 103Q968 108 965 104Q962 102 965 97Z" fill="url(#metal)"/>
@@ -299,8 +351,11 @@ def hero(data):
     s = data["summary"]
     title = "太鼓成绩日志"
     cutout = label(58, 149, title, 70, "#fff", klass="serif", style="letter-spacing:3px")
-    defs = '''<style>
+    defs = HANABI + '''<style>
 .bachi { animation: strike 3.2s ease-in-out infinite }
+.orbit { animation: revolve 8.6s linear infinite }
+.reverse { animation: revolve 11.2s linear reverse infinite }
+@keyframes revolve { to {transform:rotate(360deg)} }
 .echo { transform-box:fill-box; transform-origin:center; animation: echo 3.2s ease-out infinite; opacity:0 }
 @keyframes strike {
   0%,27%,100% {transform:rotate(0)}
@@ -333,8 +388,25 @@ def hero(data):
     return plate(320, title, f"{s['date']} · Rating V2 {s['rating']:.2f} · {s['dan'] or '段位未记录'} · 金冠 {s['gold']} 张",
                  f'''
 <path d="M688 314L921 3H1192V315Z" fill="url(#waves)" opacity=".18"/>
-<g opacity=".7">{firework(669, 91, 46, '#eaa35f', 2)}{firework(1151, 262, 36, '#80ede2', 1.2)}</g>
+{firework(648, 84, 60, '#ffba64', 2.1)}
+{firework(746, 112, 34, '#80ede2', 4.8)}
+{firework(853, 56, 39, '#ff867a', 1.2)}
+{firework(1133, 231, 48, '#80ede2', 3.2)}
+{firework(1135, 135, 27, '#ffd165', .5)}
 <ellipse cx="951" cy="166" rx="238" ry="167" fill="url(#halo)"/>
+{stardust(590, 24, 208, 123, 16)}{stardust(803, 31, 371, 253, 30)}
+<g transform="translate(956 171)">
+  <g class="orbit">
+    <path d="M-139 0A139 139 0 0 1 -56 -127M139 0A139 139 0 0 1 56 127" fill="none"
+          stroke="#f9b972" stroke-width="2.5" stroke-dasharray="78 6 12 7 3 4"/>
+    <circle cx="-139" r="18" fill="url(#spark)"/><use x="-139" href="#star"/>
+    <circle cx="139" r="15" fill="url(#spark)"/><use x="139" href="#star"/>
+  </g>
+  <g class="reverse">
+    <circle r="132" fill="none" stroke="#77fbe9" stroke-width="2" stroke-dasharray="2 7 2 6 66 55" opacity=".85"/>
+    <circle cy="-132" r="4" fill="#adfff1"/><circle cy="132" r="4" fill="#adfff1"/>
+  </g>
+</g>
 <g fill="none" stroke="#e0ae79" opacity=".65">
   <circle cx="956" cy="175" r="125" stroke-dasharray="232 13 38 9" stroke-width="1.5"/>
   <circle class="echo" cx="945" cy="181" r="128" stroke="#ff8461" stroke-width="3"/>
@@ -355,15 +427,30 @@ def hero(data):
 <g class="motion-only" clip-path="url(#letters)"><rect x="-160" y="77" width="125" height="80" fill="url(#shine)">
   <animate attributeName="x" values="-160;540;540" keyTimes="0;.38;1" dur="7s" repeatCount="indefinite"/>
 </rect></g>
-<path d="M61 180H763M61 287H763" stroke="url(#metal)" stroke-opacity=".6"/>
+<path d="M61 180H763M61 287H763" stroke="#c49662" stroke-opacity=".6"/>
+<path class="glint" d="M61 180H763M763 287H61" stroke="#ffdfa0" stroke-width="2" stroke-dasharray="34 149"/>
 <path d="M191 204v64M314 204v64M494 204v64M672 204v64" stroke="#bfa373" opacity=".42"/>
 {''.join(stats)}''', defs)
 
 
 def pages_cta(data):
     text = f"夜祭互动鼓台 · {len(data['progress'])} 张谱面星图"
+    bars = []
+    for i in range(16):
+        h = 5 + (i * 7) % 17
+        colour = "#ff9a76" if i % 4 < 2 else "#80e3da"
+        bars.append(f'<path class="level" style="animation-delay:-{i * .19:.2f}s" '
+                    f'd="M{i * 11} -{h}v{2*h}" stroke="{colour}"/>')
+    defs = """<style>
+.level { animation: level 1.7s ease-in-out infinite }
+.advance { animation: advance 2.4s ease-in-out infinite }
+@keyframes level { 0%,100% {transform:scaleY(.32);opacity:.52} 42% {transform:scaleY(1.3);opacity:1} }
+@keyframes advance { 0%,100% {transform:translateX(-6px)} 50% {transform:translateX(13px)} }
+</style>"""
     return plate(110, "进入夜祭互动鼓台", text, f'''
 <path d="M705 106l113 -102h374v102Z" fill="url(#waves)" opacity=".16"/>
+{stardust(488, 28, 175, 54, 9)}
+<g transform="translate(497 55)" stroke-width="5" stroke-linecap="round">{''.join(bars)}</g>
 <rect x="10" y="9" width="1180" height="92" rx="7" stroke="url(#metal)" fill="none"/>
 <rect class="glint" x="10" y="9" width="1180" height="92" rx="7" stroke="#ed775b" stroke-width="2" stroke-dasharray="135 650" fill="none"/>
 <g transform="translate(66 55)"><circle r="30" class="ripple" stroke="#e1a264" fill="none"/>
@@ -377,7 +464,8 @@ def pages_cta(data):
 </g>
 {label(119, 72, "进入夜祭互动鼓台", 43, klass="serif")}
 {label(986, 65, '16 拍挑战　·　' + str(len(data['progress'])) + ' 张谱面', 27, '#e1caa2', anchor='end')}
-<path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>''')
+<g class="advance"><circle cx="1128" cy="55" r="22" fill="url(#spark)"/>
+<path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>''', defs)
 
 
 def donka():
@@ -416,31 +504,40 @@ def mizuhiki():
 
 
 def firework(x, y, radius, color, delay):
-    rays = []
-    for i in range(20):
-        angle = math.tau * i / 20
-        length = radius * (.72 if i % 2 else 1)
-        inner = radius * .24
-        dx, dy = math.cos(angle), math.sin(angle)
-        rays.append(f'<path d="M{dx * inner:.1f} {dy * inner:.1f}L{dx * length:.1f} {dy * length:.1f}"/>')
-        rays.append(f'<circle cx="{dx * (length + 6):.1f}" cy="{dy * (length + 6):.1f}" r="1" fill="{color}"/>')
-    return (f'<g transform="translate({x} {y})"><g class="burst" style="animation-delay:-{delay}s" '
-            f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round">{"".join(rays)}</g></g>')
+    """升空轨迹、主花和落金共用时间轴，用负延时交替绽放。"""
+    rays, sparks = [], []
+    for i in range(24):
+        angle = math.tau * i / 24
+        r = radius * (.67 if i % 2 else 1)
+        dx, dy = math.cos(angle) * r, math.sin(angle) * r
+        rays.append(f'M{dx*.28:.1f} {dy*.28:.1f}L{dx*.86:.1f} {dy*.86:.1f}')
+        sparks.append(f'M{dx:.1f} {dy:.1f}v.6')
+    return f'''<g transform="translate({x} {y})" style="--start:-{delay}s;--rise:{radius+12}px" stroke-linecap="round">
+  <g class="launch motion-only" opacity="0">
+    <rect x="-1.6" width="3.2" height="24" fill="url(#trail)"/>
+    <circle r="13" fill="url(#spark)"/><circle r="2.6" fill="#ffefba"/>
+  </g>
+  <g class="bloom">
+    <circle r="{radius*.88:.1f}" fill="url(#spark)" opacity=".45"/>
+    <path d="{''.join(rays)}" stroke="{color}" stroke-width="1.9" fill="none"/>
+    <use href="#star"/>
+  </g>
+  <path class="shower" d="{''.join(sparks)}" stroke="#ffe198" stroke-width="3.2" fill="none"/>
+</g>'''
 
 
 def footer(data):
     stamp = data["summary"]["date"]
     return plate(140, "夜祭花火", f"成绩更新至 {stamp}。", f'''
 <path d="M6 134v-12q300 -49 540 7q212 -34 649 -24v29Z" fill="url(#waves)" opacity=".24"/>
-{firework(139, 74, 48, '#ecb475', .6)}{firework(236, 48, 20, '#ef857e', 2.4)}
-{firework(1004, 54, 38, '#efa482', 1.7)}{firework(1085, 87, 22, '#86cfc8', .3)}
-<g class="motion-only" fill="#ffdfa1"><circle cx="139" cy="74" r="2"/><circle cx="1004" cy="54" r="1.5"/>
-  <animate attributeName="opacity" values=".25;.95;.25" dur="3s" repeatCount="indefinite"/>
-</g>
+{firework(63, 54, 27, '#80e7da', 4.7)}{firework(157, 69, 53, '#ffb961', 2)}
+{firework(261, 51, 34, '#ef857e', .2)}{firework(938, 74, 31, '#ffb961', 3.9)}
+{firework(1034, 62, 50, '#ff8a76', 1.2)}{firework(1131, 82, 31, '#86cfc8', 3)}
+{stardust(33, 22, 384, 96, 20)}{stardust(795, 24, 374, 86, 21)}
 {label(600, 72, "太鼓成绩日志", 34, klass="serif", anchor="middle", style="letter-spacing:4px")}
 {label(600, 105, '成绩记录更新至  ' + stamp, 18, '#dfcba8', anchor='middle')}
 <path d="M339 68h69m384 0h69" stroke="url(#metal)" stroke-width="1.5"/>
-<path d="M418 68l5 -4l5 4l-5 4ZM772 68l5 -4l5 4l-5 4Z" fill="#dba96d"/>''')
+<path d="M418 68l5 -4l5 4l-5 4ZM772 68l5 -4l5 4l-5 4Z" fill="#dba96d"/>''', HANABI)
 
 
 def write_changed(path, content):

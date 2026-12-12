@@ -18,7 +18,14 @@
     <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
   </g>
 </pattern>
-</defs>
+<radialGradient id="spark"><stop stop-color="#fff5c0"/><stop offset=".25" stop-color="#ffb459" stop-opacity=".54"/><stop offset="1" stop-color="#ff7c42" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8" fill="#ffedb0"/>
+<style>
+.level { animation: level 1.7s ease-in-out infinite }
+.advance { animation: advance 2.4s ease-in-out infinite }
+@keyframes level { 0%,100% {transform:scaleY(.32);opacity:.52} 42% {transform:scaleY(1.3);opacity:1} }
+@keyframes advance { 0%,100% {transform:translateX(-6px)} 50% {transform:translateX(13px)} }
+</style></defs>
 <style>
 text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
 .serif { font-family: 'Songti SC','Noto Serif CJK SC','SimSun',serif; font-weight: 700 }
@@ -28,13 +35,17 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 .ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
 .march { animation: march 4s linear infinite }
 .glint { animation: glint 5s ease-in-out infinite alternate }
-.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+.glitter { animation: twinkle 3.4s ease-in-out infinite }
 @keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
 @keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
 @keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
 @keyframes march { to { transform:translateX(80px) } }
 @keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
-@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@keyframes twinkle {
+  0%,100% {opacity:.2;transform:translateY(6px) scale(.52)}
+  42% {opacity:1;transform:translateY(-5px) scale(1.15)}
+  76% {opacity:.38;transform:translateY(-9px) scale(.7)}
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation:none !important }
   .motion-only { display:none }
@@ -44,6 +55,8 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 <rect x="1.5" y="1.5" width="1197" height="107" rx="11" fill="none" stroke="#ac8859" stroke-opacity=".65"/>
 
 <path d="M705 106l113 -102h374v102Z" fill="url(#waves)" opacity=".16"/>
+<g transform="translate(501 35)"><g class="glitter" style="animation-delay:-0.00s"><circle r="12" fill="url(#spark)"/><use href="#star"/></g></g><g transform="translate(574 78)"><g class="glitter" style="animation-delay:-1.37s"><circle r="1.7" fill="#ffd688"/></g></g><g transform="translate(647 67)"><g class="glitter" style="animation-delay:-2.74s"><circle r="1.7" fill="#ffd688"/></g></g><g transform="translate(545 56)"><g class="glitter" style="animation-delay:-0.71s"><circle r="1.7" fill="#ffd688"/></g></g><g transform="translate(618 45)"><g class="glitter" style="animation-delay:-2.08s"><circle r="12" fill="url(#spark)"/><use href="#star"/></g></g><g transform="translate(516 34)"><g class="glitter" style="animation-delay:-0.05s"><circle r="1.7" fill="#ffd688"/></g></g><g transform="translate(589 77)"><g class="glitter" style="animation-delay:-1.42s"><circle r="1.7" fill="#ffd688"/></g></g><g transform="translate(662 66)"><g class="glitter" style="animation-delay:-2.79s"><circle r="1.7" fill="#ffd688"/></g></g><g transform="translate(560 55)"><g class="glitter" style="animation-delay:-0.76s"><circle r="12" fill="url(#spark)"/><use href="#star"/></g></g>
+<g transform="translate(497 55)" stroke-width="5" stroke-linecap="round"><path class="level" style="animation-delay:-0.00s" d="M0 -5v10" stroke="#ff9a76"/><path class="level" style="animation-delay:-0.19s" d="M11 -12v24" stroke="#ff9a76"/><path class="level" style="animation-delay:-0.38s" d="M22 -19v38" stroke="#80e3da"/><path class="level" style="animation-delay:-0.57s" d="M33 -9v18" stroke="#80e3da"/><path class="level" style="animation-delay:-0.76s" d="M44 -16v32" stroke="#ff9a76"/><path class="level" style="animation-delay:-0.95s" d="M55 -6v12" stroke="#ff9a76"/><path class="level" style="animation-delay:-1.14s" d="M66 -13v26" stroke="#80e3da"/><path class="level" style="animation-delay:-1.33s" d="M77 -20v40" stroke="#80e3da"/><path class="level" style="animation-delay:-1.52s" d="M88 -10v20" stroke="#ff9a76"/><path class="level" style="animation-delay:-1.71s" d="M99 -17v34" stroke="#ff9a76"/><path class="level" style="animation-delay:-1.90s" d="M110 -7v14" stroke="#80e3da"/><path class="level" style="animation-delay:-2.09s" d="M121 -14v28" stroke="#80e3da"/><path class="level" style="animation-delay:-2.28s" d="M132 -21v42" stroke="#ff9a76"/><path class="level" style="animation-delay:-2.47s" d="M143 -11v22" stroke="#ff9a76"/><path class="level" style="animation-delay:-2.66s" d="M154 -18v36" stroke="#80e3da"/><path class="level" style="animation-delay:-2.85s" d="M165 -8v16" stroke="#80e3da"/></g>
 <rect x="10" y="9" width="1180" height="92" rx="7" stroke="url(#metal)" fill="none"/>
 <rect class="glint" x="10" y="9" width="1180" height="92" rx="7" stroke="#ed775b" stroke-width="2" stroke-dasharray="135 650" fill="none"/>
 <g transform="translate(66 55)"><circle r="30" class="ripple" stroke="#e1a264" fill="none"/>
@@ -57,5 +70,6 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 </g>
 <text x="119" y="72" font-size="43" fill="#f8edda" text-anchor="start" class="serif" style="">进入夜祭互动鼓台</text>
 <text x="986" y="65" font-size="27" fill="#e1caa2" text-anchor="end" class="" style="">16 拍挑战　·　676 张谱面</text>
-<path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="advance"><circle cx="1128" cy="55" r="22" fill="url(#spark)"/>
+<path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
 </svg>

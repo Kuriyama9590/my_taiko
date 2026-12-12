@@ -18,6 +18,8 @@
     <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
   </g>
 </pattern>
+<radialGradient id="spark"><stop stop-color="#fff5c0"/><stop offset=".25" stop-color="#ffb459" stop-opacity=".54"/><stop offset="1" stop-color="#ff7c42" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8" fill="#ffedb0"/>
 </defs>
 <style>
 text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif }
@@ -28,13 +30,17 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 .ripple { transform-box:fill-box; transform-origin:center; animation:ripple 3.2s ease-out infinite }
 .march { animation: march 4s linear infinite }
 .glint { animation: glint 5s ease-in-out infinite alternate }
-.burst { transform-box: fill-box; transform-origin: center; animation: burst 4.5s ease-out infinite }
+.glitter { animation: twinkle 3.4s ease-in-out infinite }
 @keyframes sway { from { transform:rotate(-3deg) } to { transform:rotate(3deg) } }
 @keyframes drift { from { transform:translate(-3px,-9px) rotate(-14deg) } to { transform:translate(9px,8px) rotate(18deg) } }
 @keyframes ripple { 0% { transform:scale(.83);opacity:.75 } 85%,100% {transform:scale(1.15);opacity:0} }
 @keyframes march { to { transform:translateX(80px) } }
 @keyframes glint { from {stroke-dashoffset: 0} to {stroke-dashoffset: -220} }
-@keyframes burst { 0%,100% {transform:scale(.8);opacity:.25} 48% {transform:scale(1);opacity:.95} }
+@keyframes twinkle {
+  0%,100% {opacity:.2;transform:translateY(6px) scale(.52)}
+  42% {opacity:1;transform:translateY(-5px) scale(1.15)}
+  76% {opacity:.38;transform:translateY(-9px) scale(.7)}
+}
 @media (prefers-reduced-motion: reduce) {
   * { animation:none !important }
   .motion-only { display:none }

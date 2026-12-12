@@ -25,13 +25,17 @@
     <a href="#stage" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-drum"/></svg></span>太鼓成绩日志</a>
     <nav aria-label="主导航"><a href="#stage">鼓台</a><a href="#history">成绩</a><a href="#atlas">谱面库</a><a href="#tiers">分档</a><a href="#crowns">金冠</a></nav>
     <div class="switches">
-      <button id="fx" title="切换特效强度"><svg class="icon"><use href="#i-spark"/></svg><span>特效 · 柔</span></button>
+      <button id="fx" title="切换特效强度"><svg class="icon"><use href="#i-spark"/></svg><span>特效 · 强</span></button>
       <button id="sound" title="切换鼓声音效" aria-pressed="false"><svg class="icon"><use href="#i-audio"/></svg><span>音效 · 关</span></button>
     </div>
   </div></header>
   <main>
     <section id="stage" class="stage" aria-labelledby="stage-title">
-      <div class="festival-scene" aria-hidden="true"><div class="sky-rays"></div><div class="moon-orbit"></div><div class="wave-bank"></div><div class="sakura-branch"></div></div>
+      <div class="festival-scene" aria-hidden="true">
+        <div class="sky-rays"></div><div class="moon-orbit"></div>
+        <canvas id="hanabi"></canvas>
+        <div class="wave-bank"></div><div class="sakura-branch"></div>
+      </div>
       <div class="wrap stage-grid">
         <div class="stage-copy">
           <div class="stage-mark"><span class="sun"></span> 太鼓の達人 <i></i> 阿言的成绩簿</div>
@@ -44,7 +48,7 @@
         </div>
         <div class="instrument" id="instrument">
           <div class="lantern lantern-left" aria-hidden="true"></div><div class="lantern lantern-right" aria-hidden="true"></div>
-          <div class="drum-halo" aria-hidden="true"></div>
+          <div class="drum-halo" aria-hidden="true"><i></i><i></i></div>
           <div class="drum-body"><button class="drum" id="drum" aria-label="太鼓，点鼓心打咚或鼓边打咔，回车打咚">
             <span class="drum-print" aria-hidden="true">祭</span>
           </button><span id="judgment" class="judgment" aria-hidden="true"></span></div>
