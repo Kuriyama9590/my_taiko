@@ -1,18 +1,64 @@
-# 太鼓成绩日志
+<p align="center">
+  <img src="assets/svg/hero-banner.svg" alt="太鼓成绩日志 · 靛夜祭典" width="100%" />
+</p>
 
-记录 Rating V2、虹 2026 段位成绩和重点谱面的判定。按实际游玩日期追加，区分单曲练习和段位整套成绩。
+<p align="center">
+  <a href="https://kuriyama9590.github.io/my_taiko/"><strong>夜祭交互站</strong></a>
+  &nbsp;·&nbsp;
+  <a href="records/练习收藏夹.md">22 首练习收藏夹</a>
+  &nbsp;·&nbsp;
+  <a href="records/9-10-star-progress.csv">★9–★10 谱面进度总表</a>
+  &nbsp;·&nbsp;
+  <a href="#国服魔王-910-谱面进度">进度统计</a>
+  &nbsp;·&nbsp;
+  <a href="#历史出勤与成绩明细">出勤明细</a>
+</p>
 
-[当前 22 首练习收藏夹](records/练习收藏夹.md)按曲名占位，每首列出要练的谱面和本轮观察重点。
+记录 Rating V2、虹 2026 段位成绩和重点谱面的判定。按实际游玩日期追加，区分单曲练习和段位整套成绩。[当前 22 首练习收藏夹](records/练习收藏夹.md)按曲名占位，每首列出要练的谱面和本轮观察重点。
 
-![Rating V2 能力与成长](assets/rating-dashboard.png)
+<p align="center">
+  <a href="https://kuriyama9590.github.io/my_taiko/">
+    <img src="assets/svg/pages-cta.svg" alt="进入 GitHub Pages 夜祭交互站" width="100%" />
+  </a>
+</p>
 
-![Rating V2 王牌单曲榜](assets/top20-dashboard.png)
+## 战绩看板
 
-![国服魔王 ★9–★10 谱面进度](assets/progress-dashboard.png)
+<p align="center">
+  <img src="assets/rating-dashboard.png" alt="Rating V2 能力与成长" width="100%" />
+</p>
 
-![★10 难度分档通关阶梯](assets/tiers-dashboard.png)
+<p align="center">
+  <img src="assets/svg/divider-donka.svg" alt="" width="100%" />
+</p>
 
-![最新出勤与金冠荣誉墙](assets/crowns-dashboard.png)
+<p align="center">
+  <img src="assets/top20-dashboard.png" alt="Rating V2 王牌单曲榜" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/svg/divider-mizuhiki.svg" alt="" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/progress-dashboard.png" alt="国服魔王 ★9–★10 谱面进度" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/svg/divider-donka.svg" alt="" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/tiers-dashboard.png" alt="★10 难度分档通关阶梯" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/svg/divider-mizuhiki.svg" alt="" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/crowns-dashboard.png" alt="最新出勤与金冠荣誉墙" width="100%" />
+</p>
 
 ## 国服魔王 ★9–★10 谱面进度
 
@@ -28,6 +74,8 @@
 - [菌菌控制台成绩明细](records/2026-12-07-kinoko-scores.csv)完整保存了 498 条最高分，含 1 条限定里谱《Jingle Bells 第765号》。总表中的 491 条已按谱面对齐。其余 6 条分别是三对同名 ★9 表谱的成绩，可在明细中按作者区分。总表保留各对的两个候选记录编号。
 - 来源：[★9 通关表](records/2026-12-07-don-note-9.jpg) · [★10 通关表](records/2026-12-07-don-note-10.jpg) · [菌菌 ★9 判定表](records/2026-12-07-kinoko-9.webp) · [菌菌 ★10 判定表](records/2026-12-07-kinoko-10.webp) · [国服曲目目录](https://cdn.ourtaiko.org/api/cnsongs) · [菌菌查分说明](https://kinoko.zorua.cn/kinoko_doc/taiko/score.html)。
 
+## 刷新与重绘
+
 ### 刷新九星和十星成绩
 
 在 QQ 完成广场同步后，在仓库目录运行：
@@ -40,13 +88,18 @@ python refresh_scores.py
 
 密钥默认从本机的 `%LOCALAPPDATA%\my_taiko\kinoko-api-key` 读取，也可通过环境变量 `KINOKO_API_KEY` 提供。[菌菌成绩 API 文档](https://kinoko.zorua.cn/docs/api-guide#get-scoreshiroba)。
 
-### 重绘看板
+### 重绘看板与构建交互站数据
 
-首页五张 PNG 看板由脚本生成，成绩刷新后重跑一次即可。脚本用本机的 Chrome 或 Edge 无头渲染出 2x 高清图，没有这两个浏览器时会直接报错：
+成绩刷新后，依次运行以下两条脚本即可同步更新首页看板、动效 SVG 与交互站数据：
 
 ```powershell
 python render_dashboard.py
+python build_showcase.py
 ```
+
+- `render_dashboard.py`：调用本机 Chrome 或 Edge 无头渲染首页五张 2x 高清 PNG 看板（缺少浏览器时直接报错）；底图与前景装饰件来自 `assets/art/`，数据层按当前成绩实时绘制。
+- `build_showcase.py`：仅用 Python 标准库，一键更新首页动效 SVG 套件（`assets/svg/`）与交互站数据文件 `docs/data.js`。
+- 仓库 **Settings → Pages** 将发布源设为 `GitHub Actions` 后，推送即可自动上线交互站；也可直接双击本地 [docs/index.html](docs/index.html) 离线体验。
 
 | 看板 | 数据来源 |
 | --- | --- |
@@ -56,9 +109,14 @@ python render_dashboard.py
 | [★10 难度分档阶梯](assets/tiers-dashboard.png) | `records/9-10-star-progress.csv` 的「Don Note 档位」列 |
 | [出勤快报与金冠荣誉墙](assets/crowns-dashboard.png) | `records/rating-history.json` 的 `session` 字段与 `records/9-10-star-progress.csv` |
 
-新增快照时在 `records/rating-history.json` 里追加一天的记录即可；最新快照的 `session` 字段填当次出勤的局数、谱面数和里程碑，缺该字段时看板自动隐藏快报区。脚本只用 Python 标准库，无需安装依赖；底图与前景装饰件来自 `assets/art/`，数据层仍是脚本按当前成绩实时绘制的矢量图形。
+新增快照时在 `records/rating-history.json` 里追加一天的记录即可；最新快照的 `session` 字段填当次出勤的局数、谱面数和里程碑，缺该字段时看板自动隐藏快报区。
 
-## 2026-12-06 成绩快照
+## 历史出勤与成绩明细
+
+以下按出勤日期归档全部历史成绩、单曲课题判定与 Rating V2 重算明细，点击任意日期展开查看完整记录。
+
+<details>
+<summary><strong>2026-12-06 成绩快照</strong>｜Rating V2 8.16 · 七段 · 前 20 末位 7.96</summary>
 
 日期取自成绩统计区间的截止日。下表为当时榜单收录的成绩，各曲实际游玩日期未知。
 
@@ -76,7 +134,10 @@ python render_dashboard.py
 
 虹 2026 八段整套成绩待首次记录。
 
-## 2026-12-07 单曲课题练习
+</details>
+
+<details>
+<summary><strong>2026-12-07 单曲课题练习</strong>｜20 曲判定记录 · 10 曲刷新最高分 · Rating V2 8.16</summary>
 
 阿言当日共有 20 首可核对判定的曲目，其中 18 首有魔王难度结算图，另有 2 首见下方 Rating V2 快照。双人局取右侧 2P，AI 对战取左侧 1P。机台显示其中 10 首刷新个人最高分。
 
@@ -103,7 +164,7 @@ python render_dashboard.py
 | Pastel Sealane | 900440 | 658 | 182 | 10 | 316 | 254 | +19960 | AI 负 |
 | Venomous | 928720 | 657 | 99 | 9 | 37 | 173 | — | AI 胜 |
 
-### Rating V2 快照
+#### Rating V2 快照
 
 | Rating V2 | 段位 | 体力 | 高速力 | 爆发力 | 精度力 | 节奏处理 | 复合处理 |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -120,7 +181,10 @@ python render_dashboard.py
 
 统计区间为 2025-12-24 至 2026-12-07，共 119 天有记录。统计系统显示上次新增 33 曲，区间累计新增 3126 曲。完整榜单见[成绩统计原图](records/2026-12-07-rating-v2.webp)。
 
-## 2026-12-08 出勤成绩
+</details>
+
+<details>
+<summary><strong>2026-12-08 出勤成绩</strong>｜27 局 / 10 曲刷分 · EXRiXiS 首金冠 · Rating V2 8.29</summary>
 
 菌菌本次同步的九星、十星记录比上一份明细多了 27 局，涉及 18 张谱面。10 张谱面在 12 月 8 日刷新个人最高分，暂无首打记录。EXRiXiS（九星表）首次拿到金冠，九星累计金冠增至 19 张。
 
@@ -137,7 +201,7 @@ python render_dashboard.py
 | SUPERNOVA | ★10 表 | 932500 | +5520 | 807 | 117 | 13 |
 | mint tears | ★10 表 | 940150 | +1990 | 675 | 84 | 6 |
 
-### Rating V2 重算
+#### Rating V2 重算
 
 | Rating V2 | 前 20 末位 | 体力 | 高速力 | 爆发力 | 精度力 | 节奏处理 | 复合处理 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -145,7 +209,10 @@ python render_dashboard.py
 
 总 Rating 比 12 月 7 日的 8.16 高 0.13。两笔最高单曲为秋龙 ～Shiuryu～（十星里，9.03）和夜樱谢肉祭（十星里，8.91）。数值用菌菌同步成绩和公开实现重算，同口径可复现昨日快照。[OurTaiko V2 实现](https://github.com/OurTaiko/OurTaikoWiki/blob/main/src/utils/rating-v2.ts)
 
-## 2026-12-09 出勤成绩
+</details>
+
+<details>
+<summary><strong>2026-12-09 出勤成绩</strong>｜43 局 / 新增 8 首 ★10 通关 · Rating V2 8.39</summary>
 
 菌菌同步新增 43 局九星、十星游玩，涉及 26 张谱面。成绩明细新增 9 张十星谱面，其中 8 张通关，Behemoth 暂未通关。Illusion Flare 在原有游玩记录上首次通关。Central Dogma Pt.1 的表谱成绩已见明细，Don Note 总表有两条同样的截断曲名，当时待核对档位。
 
@@ -167,7 +234,7 @@ python render_dashboard.py
 | Struck Stardust | ★10 表 | 935800 | 615 | 93 | 3 | +26500 |
 | God Ray | ★10 表 | 875660 | 604 | 146 | 27 | +26140 |
 
-### Rating V2 重算
+#### Rating V2 重算
 
 | Rating V2 | 前 20 末位 | 体力 | 高速力 | 爆发力 | 精度力 | 节奏处理 | 复合处理 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -175,7 +242,10 @@ python render_dashboard.py
 
 总 Rating 比 12 月 8 日高 0.10。新进前 20 的四张表谱为 Angel Halo（8.94）、X-DAY2000（8.52）、Struck Stardust（8.45）和 8OROCHI（8.26）。数值用菌菌同步成绩和公开实现重算。[OurTaiko V2 实现](https://github.com/OurTaiko/OurTaikoWiki/blob/main/src/utils/rating-v2.ts)
 
-## 2026-12-10 出勤成绩
+</details>
+
+<details>
+<summary><strong>2026-12-10 出勤成绩</strong>｜29 局 / phony 首金冠 · FREEDOM DiVE↓ 登顶 · Rating V2 8.43</summary>
 
 菌菌比上次同步多了 29 局九星、十星游玩，涉及 22 张谱面。其中 4 张谱面新增成绩，3 张首打通关。另有 13 张谱面刷新最高分，CHAOTiC BATTLE（十星表）首次通关，phony（九星里）首次拿到金冠。
 
@@ -203,7 +273,7 @@ python render_dashboard.py
 
 已按全良难度表核对 Don Note 的两条截断曲名，将 Central Dogma Pt.1 和 Pt.2 的表谱成绩分别补入总表的个人差 C 和地力 A+。[★10 全良难度表](https://taiko.wiki/diffchart/dfc/10?lang=ja)
 
-### Rating V2 重算
+#### Rating V2 重算
 
 | Rating V2 | 前 20 末位 | 体力 | 高速力 | 爆发力 | 精度力 | 节奏处理 | 复合处理 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -211,7 +281,10 @@ python render_dashboard.py
 
 总 Rating 比 12 月 9 日高 0.04。FREEDOM DiVE↓（十星表）的单曲 Rating 从 8.12 升到 9.37，排名从第 20 位升到第 1 位。数值用菌菌同步的全难度成绩和公开实现重算。[OurTaiko V2 实现](https://github.com/OurTaiko/OurTaikoWiki/blob/main/src/utils/rating-v2.ts)
 
-## 2026-12-11 出勤成绩
+</details>
+
+<details>
+<summary><strong>2026-12-11 出勤成绩</strong>｜32 局 / ★9 全通达成 · 心动不已的祭典时间首金冠 · Rating V2 8.43</summary>
 
 菌菌比上次同步多了 32 局九星、十星游玩，涉及 25 张谱面。本次游玩时间集中在 12 月 11 日 17:47 至 19:54，没有跨到 12 日凌晨。10 张谱面新增成绩，其中 9 张通关、Synthesis.（十星里）尚未通关；另有 7 张刷新最高分，8 张只增加游玩次数。九星 5 张补齐后，国服 ★9 已无「未游玩」谱面。
 
@@ -237,10 +310,16 @@ python render_dashboard.py
 
 只增加游玩次数、未刷新最高分的八张是 ANATATO TURATTATTA♪、初音未来的激唱、憎恶与丑恶的花束、vs.VIGVANGS、Nosferatu、Angel Dream、Irregular Clock 和软软战车。此外八星表《DAJARE de OSHARE》打出 970300 分（新增记录），《利敦瓦纳的黄昏》刷到 941220 分。
 
-### Rating V2 重算
+#### Rating V2 重算
 
 | Rating V2 | 前 20 末位 | 体力 | 高速力 | 爆发力 | 精度力 | 节奏处理 | 复合处理 |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 8.43 | 8.14 | 9.29 | 8.78 | 7.47 | 8.05 | 8.33 | 8.14 |
 
 总 Rating 与 12 月 10 日持平。前 20 榜单、末位 8.14 和头名 FREEDOM DiVE↓（9.37）都没变，本次提分集中在榜外的中低分谱面。节奏处理从 8.28 升到 8.33，原因是《心动不已的祭典时间》（九星表，全连 0 不可）以 8.46 的节奏值挤进前 20，替下 7.64 的《风云志士》；爆发力同因微升 0.001。复合处理重算为 8.14，与 12 月 10 日记录的 8.08 不一致：用同一实现重算 12 月 10 日状态同样得到 8.14，此前记录应为当时的计算偏差，本次以重算值为准。数值用菌菌同步的全难度成绩和公开实现重算。[OurTaiko V2 实现](https://github.com/OurTaiko/OurTaikoWiki/blob/main/src/utils/rating-v2.ts)
+
+</details>
+
+<p align="center">
+  <img src="assets/svg/footer-hanabi.svg" alt="夜祭花火页脚" width="100%" />
+</p>
