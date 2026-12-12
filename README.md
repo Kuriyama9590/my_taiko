@@ -71,7 +71,7 @@
 
 - 「截至快照无记录」表示 Don Note 通关表和菌菌控制台均无对应成绩。控制台额外确认《Demon King of the Sixth Heaven》《Infinite Rebellion》《†††Chaos Time the DARK†††》的 ★10 表谱已玩未通关。
 - 「照片实分」和「良／可／不可」保留原有记录。「菌菌查到的机台最高分」和「控制台良／可／不可」来自控制台。《练习曲 Op.10-4》照片中的 **888080** 分归于 ★9 表谱。★10 里谱的控制台最高分为 **881920**。
-- [菌菌控制台成绩明细](records/2026-12-07-kinoko-scores.csv)完整保存了 498 条最高分，含 1 条限定里谱《Jingle Bells 第765号》。总表中的 491 条已按谱面对齐。其余 6 条分别是三对同名 ★9 表谱的成绩，可在明细中按作者区分。总表保留各对的两个候选记录编号。
+- [12 月 7 日菌菌控制台快照](records/2026-12-07-kinoko-scores.csv)保存了当时的 498 条最高分，含 1 条限定里谱《Jingle Bells 第765号》。总表中的 491 条已按谱面对齐。其余 6 条分别是三对同名 ★9 表谱的成绩，可在明细中按作者区分。总表保留各对的两个候选记录编号。
 - 来源：[★9 通关表](records/2026-12-07-don-note-9.jpg) · [★10 通关表](records/2026-12-07-don-note-10.jpg) · [菌菌 ★9 判定表](records/2026-12-07-kinoko-9.webp) · [菌菌 ★10 判定表](records/2026-12-07-kinoko-10.webp) · [国服曲目目录](https://cdn.ourtaiko.org/api/cnsongs) · [菌菌查分说明](https://kinoko.zorua.cn/kinoko_doc/taiko/score.html)。
 
 ## 刷新与重绘
@@ -215,6 +215,8 @@ python build_showcase.py
 <summary><strong>2026-12-09 出勤成绩</strong>｜43 局 / 新增 8 首 ★10 通关 · Rating V2 8.39</summary>
 
 菌菌同步新增 43 局九星、十星游玩，涉及 26 张谱面。成绩明细新增 9 张十星谱面，其中 8 张通关，Behemoth 暂未通关。Illusion Flare 在原有游玩记录上首次通关。Central Dogma Pt.1 的表谱成绩已见明细，Don Note 总表有两条同样的截断曲名，当时待核对档位。
+
+**12 月 10 日同步说明**　[当时的 API 明细](https://github.com/Kuriyama9590/my_taiko/blob/f30458f778d51d9e12545517e58e905a6a4e7acb/records/kinoko-scores-latest.csv)截至 12 月 9 日 21:56:57，共 507 条。较上次新增 9 张有成绩的谱面，16 张刷新最高分，499 条已与总表对应。Central Dogma Pt.1 的 836450 分当时仅见于明细，两张同名截断表谱的档位已于 12 月 10 日核实。
 
 | 曲名 | 谱面 | 最高分 | 良 | 可 | 不可 | 本次变化 |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
