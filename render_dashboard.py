@@ -26,6 +26,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 SCALE = 2
+MAX_PNG_BYTES = 2_000_000
 
 # 画风：太鼓红蓝霓虹 + 和风。Don 朱红对 Ka 霓虹青蓝，金冠与里程碑用鎏金。
 NIGHT = "#0A0E1A"
@@ -37,6 +38,7 @@ KA = "#2CE5E0"
 KA_DIM = "#2A8C96"
 GOLD = "#FFC53D"
 SILVER = "#B8C4DA"
+RAINBOW = "#EBA7FF"
 NOCROWN = "#7C879E"
 UNPLAYED = "#33405F"
 INK = "#F2F5FA"
@@ -58,8 +60,11 @@ RADAR_STEP = 1.0
 DRUM_CANVAS = 1024
 DRUM_OUTER = 941
 
-BUCKETS = ["金冠", "银冠", "无冠", "已玩未通关", "未游玩"]
-FILLS = {"金冠": GOLD, "银冠": SILVER, "无冠": NOCROWN, "未游玩": UNPLAYED}
+CROWN_BUCKETS = {"虹": "虹冠", "金": "金冠", "银": "银冠"}
+CLEARED_BUCKETS = (*CROWN_BUCKETS.values(), "无冠")
+BUCKETS = (*CLEARED_BUCKETS, "已玩未通关", "未游玩")
+FILLS = {"虹冠": RAINBOW, "金冠": GOLD, "银冠": SILVER, "无冠": NOCROWN,
+         "未游玩": UNPLAYED}
 
 # ★10 难度档位，从难到易。数据里出现表外档位时追加在末尾。
 TIER_ORDER = ["SS", "地力S+", "地力S", "地力A+", "地力A", "地力B", "地力C",
@@ -171,13 +176,22 @@ def divider(width):
     return "".join(parts)
 
 
-def seal(x, y, size=22, glyph="鼓"):
+def seal(x, y, size=22, glyph="鼓", font_size=13):
     """朱红和风落款小方印。"""
     return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="3" fill="{SEAL}"/>'
             f'<rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" rx="1.5" '
             f'fill="none" stroke="{SEAL_INK}" stroke-opacity="0.5" stroke-width="0.9"/>'
-            f'<text x="{x + size / 2:.1f}" y="{y + size / 2 + 5:.1f}" font-size="13" '
-            f'fill="{SEAL_INK}" font-weight="600" text-anchor="middle">{glyph}</text>')
+            + text(x + size / 2, y + size / 2 + font_size * 0.38,
+                   glyph, font_size, SEAL_INK, 600, "middle"))
+
+
+def completion_seal(x, y):
+    size = 55
+    if not (ART / "seal.png").is_file():
+        return seal(x, y, size, "全通", 17)
+    return (f'<rect x="{x + 3}" y="{y + 3}" width="49" height="49" rx="5" fill="#67191E"/>'
+            f'<image href="art/seal.png" x="{x}" y="{y}" width="{size}" height="{size}"/>'
+            + text(x + size / 2, y + size / 2 + 6.5, "全通", 17, SEAL_INK, 700, "middle"))
 
 
 def crown_icon(cx, cy, scale=1.0, color=GOLD):
@@ -209,6 +223,7 @@ html,body{margin:0;padding:0;background:#0A0E1A;overflow:hidden}
 .card{position:relative;overflow:hidden;background:#0A0E1A}
 .card img{position:absolute;display:block}
 .veil{position:absolute;inset:0;background:rgba(8,11,20,.28)}
+.rating-dashboard .veil{background:rgba(8,11,20,.40)}
 .hdr{position:absolute;left:0;top:0;width:100%;height:124px;
 background:linear-gradient(180deg,rgba(8,11,20,.90) 0%,rgba(8,11,20,.66) 55%,rgba(8,11,20,0) 100%)}
 .ftr{position:absolute;left:0;bottom:0;width:100%;height:76px;
@@ -218,6 +233,8 @@ background:linear-gradient(0deg,rgba(8,11,20,.90) 0%,rgba(8,11,20,.58) 58%,rgba(
 .edge.r{right:0;background:linear-gradient(270deg,rgba(8,11,20,.78) 0%,rgba(8,11,20,.44) 46%,rgba(8,11,20,0) 100%)}
 .panel{position:absolute;background:rgba(9,13,24,.58);
 border:1px solid rgba(255,197,61,.14);border-radius:12px}
+.frame{position:absolute;inset:8px 8px 5px;border:1px solid rgba(255,197,61,.23);
+border-radius:12px;box-shadow:inset 0 0 0 3px rgba(2,5,10,.5)}
 """
 
 
@@ -228,7 +245,7 @@ def compose(card):
     parts = [
         '<!doctype html><html><head><meta charset="utf-8"><style>', STYLE,
         '</style></head><body>',
-        f'<div class="card" style="width:{width}px;height:{height}px">',
+        f'<div class="card {card["name"]}" style="width:{width}px;height:{height}px">',
         f'<img src="art/{bg}" style="left:0;top:0;width:{bg_w}px;height:{bg_h}px">',
         '<div class="veil"></div><div class="edge l"></div><div class="edge r"></div>',
         '<div class="hdr"></div><div class="ftr"></div>',
@@ -236,6 +253,8 @@ def compose(card):
     for x, y, w, h in card.get("panels", ()):
         parts.append(f'<div class="panel" style="left:{x}px;top:{y}px;'
                      f'width:{w}px;height:{h}px"></div>')
+    parts.append('<div class="frame"></div>')
+    parts.extend(corner_art(width, height))
     parts += card.get("art", ())
     parts.append(card["svg"])
     parts.append("</div></body></html>")
@@ -245,6 +264,22 @@ def compose(card):
 def title_art():
     """标题左侧的朱红提灯小图标。"""
     return '<img src="art/lantern.png" style="left:44px;top:36px;width:32px;height:48px">'
+
+
+def optional_art(name, x, y, width, height, style=""):
+    """按原比例贴透明装饰。缺少素材时保留底图与数据层。"""
+    if not (ART / name).is_file():
+        return ""
+    return (f'<img src="art/{name}" alt="" style="left:{x}px;top:{y}px;'
+            f'width:{width}px;height:{height}px;{style}">')
+
+
+def corner_art(width, height):
+    size, inset = 38, 4
+    for x, sx in ((inset, 1), (width - size - inset, -1)):
+        for y, sy in ((inset, 1), (height - size - inset, -1)):
+            yield optional_art("corner-ornament.png", x, y, size, size,
+                               f"opacity:.82;transform:scale({sx},{sy})")
 
 
 # --------------------------------------------------------------------------
@@ -274,11 +309,7 @@ def classify(row):
     """把一行归到一个进度桶。皇冠列空白不再误判成银冠。"""
     status, crown = cell(row, "游玩状态"), cell(row, "皇冠")
     if status == "已通关":
-        if crown == "金":
-            return "金冠"
-        if crown == "银":
-            return "银冠"
-        return "无冠"
+        return CROWN_BUCKETS.get(crown, "无冠")
     if status == "已玩未通关":
         return "已玩未通关"
     if status not in ("截至快照无记录", ""):
@@ -343,6 +374,15 @@ def build_rating(history):
     # 留出余量后六维标签才不会被插画压到。
     cx, cy = 380, 362
     r_drum, r_max, r_label = 168, 136, 188
+    # 鼓缘反光只画外缘的两段弧，让鼓面刻度维持原来的对比度。
+    for start, end, color in ((-54, 28, DON), (126, 186, KA)):
+        ax, ay = (cx + r_drum * math.cos(math.radians(start)),
+                  cy + r_drum * math.sin(math.radians(start)))
+        bx, by = (cx + r_drum * math.cos(math.radians(end)),
+                  cy + r_drum * math.sin(math.radians(end)))
+        under.append(f'<path d="M{ax:.1f} {ay:.1f} A{r_drum} {r_drum} 0 0 1 {bx:.1f} {by:.1f}" '
+                     f'fill="none" stroke="{color}" stroke-opacity=".63" '
+                     'stroke-width="2.6" stroke-linecap="round"/>')
 
     # 量程自适应：数据越过默认量程时向外扩，不做截断。
     dim_values = [snap["dims"][d] for snap in snaps for d in DIMS]
@@ -512,6 +552,7 @@ def build_rating(history):
     drum_px = 2 * r_drum * DRUM_CANVAS / DRUM_OUTER
     art = [
         title_art(),
+        optional_art("sakura-branch.png", 7, 419, 132, 82.5, "opacity:.84"),
         f'<img src="art/drum-face.png" style="left:{cx - drum_px / 2:.1f}px;'
         f'top:{cy - drum_px / 2:.1f}px;width:{drum_px:.1f}px;height:{drum_px:.1f}px">',
     ]
@@ -536,7 +577,8 @@ def build_progress(stats):
     dot_r = 3.6
     x0 = 48
     # 标签字数不同，数值紧跟标签而不是对齐成松散的一列。
-    value_offset = {"金冠": 56, "银冠": 56, "无冠": 56, "已玩未通关": 95, "未游玩": 68}
+    value_offset = {"虹冠": 56, "金冠": 56, "银冠": 56, "无冠": 56,
+                    "已玩未通关": 95, "未游玩": 68}
 
     def dot(cx, cy, key, radius=dot_r):
         if key == "已玩未通关":
@@ -548,7 +590,7 @@ def build_progress(stats):
     head = svg_head(
         width, height,
         "国服魔王 ★9–★10 谱面进度",
-        f"共 {total} 张谱面，每张一个圆点：鎏金为金冠，银色为银冠，灰银为已通关无冠，"
+        f"共 {total} 张谱面，每张一个圆点：浅紫为虹冠，鎏金为金冠，银色为银冠，灰银为已通关无冠，"
         "青蓝空心为已玩未通关，深色为未游玩。",
     )
     body, glow, texts = [], [divider(width)], []
@@ -559,7 +601,7 @@ def build_progress(stats):
     for star in sorted(stats, key=lambda s: (len(s), s)):
         bucket = stats[star]
         count = sum(bucket.values())
-        cleared = bucket["金冠"] + bucket["银冠"] + bucket["无冠"]
+        cleared = sum(bucket[key] for key in CLEARED_BUCKETS)
         right = x0 + cols * pitch - dot_r
 
         texts.append(text(x0, band_y, f"★{star}", 26, INK, 600))
@@ -567,13 +609,14 @@ def build_progress(stats):
         texts.append(text(right, band_y, f"{cleared} / {count}", 20, INK, 600, "end"))
         if cleared == count:
             glow.append(text(right, band_y + 26, "已通关全部谱面", 13, GOLD, 400, "end"))
+            if star == "9":
+                texts.append(completion_seal(width - 220, band_y - 22))
         else:
             texts.append(text(right, band_y + 26, f"还剩 {count - cleared} 张未通关", 13, DIM, 400, "end"))
 
         for slot, key in enumerate(BUCKETS):
-            lx = x0 + slot * 150
-            target = glow if key in ("金冠", "已玩未通关") else body
-            target.append(dot(lx + 5, band_y + 22, key, 4))
+            lx = x0 + slot * 145
+            body.append(dot(lx + 5, band_y + 22, key, 4))
             texts.append(text(lx + 18, band_y + 26, key, 13, DIM))
             texts.append(text(lx + value_offset[key], band_y + 26, str(bucket[key]), 14, INK, 600))
 
@@ -581,9 +624,8 @@ def build_progress(stats):
         drawn = 0
         for key in BUCKETS:
             for _ in range(bucket[key]):
-                target = glow if key in ("金冠", "已玩未通关") else body
-                target.append(dot(x0 + dot_r + (drawn % cols) * pitch,
-                                  top + (drawn // cols) * pitch, key))
+                body.append(dot(x0 + dot_r + (drawn % cols) * pitch,
+                                top + (drawn // cols) * pitch, key))
                 drawn += 1
 
         band_y = top + math.ceil(count / cols) * pitch + 44
@@ -624,6 +666,12 @@ def build_top20(data):
         f"按单曲 Rating 降序的前 {len(entries)} 张谱面，左列第 1–10 名，右列第 11–20 名。",
     )
     body, glow, texts = [], [divider(width)], []
+    body.append('<defs><linearGradient id="foil">'
+                '<stop offset="0" stop-color="#E8A639" stop-opacity=".25"/>'
+                '<stop offset=".34" stop-color="#FFE3A0" stop-opacity=".15"/>'
+                '<stop offset=".78" stop-color="#6D451B" stop-opacity=".13"/>'
+                '<stop offset="1" stop-color="#E8A639" stop-opacity=".18"/>'
+                '</linearGradient></defs>')
     texts.append(text(TITLE_X, 66, "Rating V2 王牌单曲榜", 24, INK, 600))
     texts.append(text(width - 48, 66,
                       f"{data.get('date', '')} · 总分 {num(data['overall'])} · 前 20 末位 {num(data['floor'])}",
@@ -640,17 +688,18 @@ def build_top20(data):
             y = 186 + row * 44
             rank = entry.get("rank", column * 10 + row + 1)
             if rank == 1:
-                body.append(f'<rect x="{col_x - 8}" y="{y - 26}" width="{col_w + 8}" height="42" rx="8" '
-                            f'fill="{GOLD}" fill-opacity="0.10" stroke="{GOLD}" stroke-opacity="0.6"/>')
-                body.append(f'<rect x="{col_x - 8}" y="{y - 26}" width="3.5" height="42" rx="1.75" '
-                            f'fill="{GOLD}"/>')
+                body.append(f'<rect x="{col_x - 8}" y="{y - 26}" width="{col_w + 8}" height="47" rx="8" '
+                            f'fill="url(#foil)" stroke="{GOLD}" stroke-opacity="0.64"/>')
+                body.append(f'<path d="M{col_x - 3} {y - 19} h11 v26 l-5.5 -4 -5.5 4 Z" '
+                            'fill="#E1AB50"/>')
+                glow.append(f'<path d="M{col_x + 14} {y - 26} h150" stroke="#FFE3A0" '
+                            'stroke-width="1.2" stroke-opacity=".8" stroke-linecap="round"/>')
             rank_fill = GOLD if rank == 1 else INK if rank <= 3 else DIM
             texts.append(text(col_x + 30, y, str(rank), 20, rank_fill, 600, "end"))
 
             crown = cell(entry, "crown")
-            if crown in ("金", "银"):
-                body.append(crown_icon(col_x + 44, y - 6, 0.7,
-                                       GOLD if crown == "金" else SILVER))
+            if crown in CROWN_BUCKETS:
+                body.append(crown_icon(col_x + 44, y - 6, 0.7, FILLS[CROWN_BUCKETS[crown]]))
 
             title = clip(str(entry.get("title", "")), text_w, 15)
             texts.append(text(col_x + 58, y, title, 15, INK, 600))
@@ -702,7 +751,7 @@ def build_tiers(rows):
     order = [t for t in TIER_ORDER if t in tiers] + [t for t in tiers if t not in TIER_ORDER]
     total = sum(sum(tiers[t].values()) for t in order)
     width, height = 1200, 640
-    bar_x, bar_max = 166, 830
+    bar_x, bar_max = 166, 770
     widest = max(sum(tiers[t].values()) for t in order)
     pitch, top = 20, 172
 
@@ -710,7 +759,7 @@ def build_tiers(rows):
         width, height,
         "★10 难度分档通关阶梯",
         f"★10 共 {total} 张谱面，按 Don Note 难度档位从难到易排列，"
-        "每档一条分段条：鎏金为金冠，银色为银冠，灰银为无冠，青色为已玩未通关，深色为未游玩。",
+        "每档一条分段条：浅紫为虹冠，鎏金为金冠，银色为银冠，灰银为无冠，青色为已玩未通关，深色为未游玩。",
     )
     body, glow, texts = [], [divider(width)], []
     texts.append(text(TITLE_X, 66, "★10 难度分档通关阶梯", 24, INK, 600))
@@ -720,11 +769,13 @@ def build_tiers(rows):
     texts.append(text(bar_x, 152, "谱面数与构成", 12, DIM))
     texts.append(text(1060, 152, "通关", 12, DIM, 400, "end"))
     texts.append(text(1152, 152, "通关率", 12, DIM, 400, "end"))
+    body.append(f'<line x1="1010" y1="140" x2="1010" y2="{top + len(order) * pitch - 9}" '
+                f'stroke="{HAIRLINE}"/>')
 
     for index, tier in enumerate(order):
         bucket = tiers[tier]
         count = sum(bucket.values())
-        cleared = bucket["金冠"] + bucket["银冠"] + bucket["无冠"]
+        cleared = sum(bucket[key] for key in CLEARED_BUCKETS)
         y = top + index * pitch
         tint = GOLD if tier == "SS" else DIM if tier == "未分类" else INK
         texts.append(text(152, y + 4, tier, 13, tint, 600, "end"))
@@ -736,9 +787,8 @@ def build_tiers(rows):
                 continue
             segment = width_total * bucket[key] / count
             color = KA_DIM if key == "已玩未通关" else FILLS[key]
-            target = glow if key == "金冠" else body
-            target.append(f'<rect x="{offset:.1f}" y="{y - 5}" width="{max(segment, 1.0):.1f}" '
-                          f'height="10" fill="{color}"/>')
+            body.append(f'<rect x="{offset:.1f}" y="{y - 5}" width="{max(segment, 1.0):.1f}" '
+                        f'height="10" fill="{color}"/>')
             offset += segment
         texts.append(text(1060, y + 4, f"{cleared}/{count}", 12, DIM, 400, "end"))
         rate = cleared / count * 100
@@ -747,7 +797,7 @@ def build_tiers(rows):
 
     legend_y = top + len(order) * pitch + 26
     for slot, key in enumerate(BUCKETS):
-        lx = 48 + slot * 150
+        lx = 48 + slot * 140
         color = KA_DIM if key == "已玩未通关" else FILLS[key]
         body.append(f'<rect x="{lx}" y="{legend_y - 9}" width="14" height="10" fill="{color}"/>')
         texts.append(text(lx + 22, legend_y, key, 13, DIM))
@@ -760,8 +810,8 @@ def build_tiers(rows):
         "name": "tiers-dashboard",
         "width": width, "height": height,
         "bg": ("tiers-bg.jpg", 1200, 664),
-        "panels": [(32, 136, 1136, 414), (32, 558, 800, 40)],
-        "art": [title_art()],
+        "panels": [(32, 136, 1136, 414), (32, 558, 800, 40), (1018, 136, 150, 414)],
+        "art": [title_art(), optional_art("torii.png", 936, 545, 99.2, 62, "opacity:.52")],
         "svg": finish(head, [], body, glow, texts),
     }
 
@@ -772,8 +822,13 @@ def build_tiers(rows):
 
 def build_crowns(history, rows):
     session = (history["snapshots"][-1].get("session") or {})
-    crowns = [row for row in rows if cell(row, "皇冠") == "金"]
-    crowns.sort(key=lambda r: (cell(r, "星级") != "10", cell(r, "星级")))
+    crowns = [row for row in rows if cell(row, "皇冠") in ("金", "虹")]
+    crowns.sort(key=lambda r: (cell(r, "星级") != "10", cell(r, "星级"), cell(r, "皇冠") != "虹"))
+    rainbow = sum(1 for row in crowns if cell(row, "皇冠") == "虹")
+    caption = f"金冠 {len(crowns) - rainbow} 张"
+    if rainbow:
+        caption += f" · 虹冠 {rainbow} 张"
+    wall_title = "金冠与虹冠荣誉墙" if rainbow else "金冠荣誉墙"
 
     cols = 5
     cell_w = 1104 / cols
@@ -781,20 +836,24 @@ def build_crowns(history, rows):
     rows_n = math.ceil(len(crowns) / cols) if crowns else 0
 
     wall_label_y = 150
+    panels = []
+    milestones = session.get("milestones") or []
     if session:
-        height = 340 + rows_n * cell_h + 50
+        extra = max(0, len(milestones) - 2) * 24
+        height = 390 + rows_n * cell_h + extra
     else:
         height = 150 + rows_n * cell_h + 70
     width = 1200
 
     head = svg_head(
         width, height,
-        "最新出勤与金冠荣誉墙",
-        f"上半区为最近一次出勤快报，下半区为 {len(crowns)} 张金冠谱面的荣誉墙。",
+        f"最新出勤与{wall_title}",
+        f"最新出勤与荣誉墙：{caption}。" if session else f"荣誉墙：{caption}。",
     )
     body, glow, texts, art = [], [divider(width)], [], [title_art()]
-    texts.append(text(TITLE_X, 66, "最新出勤与金冠荣誉墙", 24, INK, 600))
-    texts.append(text(width - 48, 66, f"金冠 {len(crowns)} 张", 14, DIM, 400, "end"))
+    texts.append(text(TITLE_X, 66, f"最新出勤与{wall_title}" if session else wall_title,
+                      24, INK, 600))
+    texts.append(text(width - 48, 66, caption, 14, DIM, 400, "end"))
 
     if session:
         stats = [("游玩局数", "plays"), ("涉及谱面", "charts"),
@@ -805,18 +864,33 @@ def build_crowns(history, rows):
             x = 48 + slot * 132
             texts.append(text(x, 176, label, 12, DIM))
             texts.append(text(x, 212, str(int(value)), 26, INK, 600))
-        body.append(f'<line x1="612" y1="150" x2="612" y2="236" stroke="{HAIRLINE}"/>')
+        panels.append((32, 136, 1136, 108 + extra))
+        body.append(f'<line x1="612" y1="150" x2="612" y2="{236 + extra}" stroke="{HAIRLINE}"/>')
         art.append('<img src="art/lantern.png" style="left:634px;top:142px;width:30px;height:45px">')
         texts.append(text(672, 168, "里程碑", 12, DIM))
-        for slot, item in enumerate(session.get("milestones") or []):
+        for slot, item in enumerate(milestones):
             y = 200 + slot * 24
             glow.append(crown_icon(680, y - 5, 0.62))
             texts.append(text(696, y, clip(str(item), 440, 14), 14, GOLD, 600))
-        wall_label_y = 290
+        wall_label_y = 290 + extra
+        ribbon_y = 262 + extra
+        ribbon = optional_art("mizuhiki.png", 458, ribbon_y - 13, 284, 26.625, "opacity:.92")
+        art.append(ribbon)
+        for x0, x1, color in ((332, 478, DON), (722, 868, GOLD)):
+            body.append(f'<path d="M{x0} {ribbon_y} H{x1}" stroke="{color}" stroke-opacity=".38"/>')
+        if not ribbon:
+            body.append(f'<path d="M478 {ribbon_y} H590 l10 -6 10 6 -10 6 -10 -6 M610 {ribbon_y} H722" '
+                        f'fill="none" stroke="{GOLD}" stroke-opacity=".56"/>')
+        for x, dy, size in ((354, -7, 1.3), (395, 8, 1.6), (435, -5, 2.6),
+                            (764, 6, 2.6), (809, -7, 1.6), (848, 7, 1.3)):
+            y = ribbon_y + dy
+            glow.append(f'<path d="M{x} {y - size} l{size} {size} -{size} {size} -{size} -{size} Z" '
+                        f'fill="{GOLD}" fill-opacity=".65"/>')
 
-    texts.append(text(48, wall_label_y, "金冠荣誉墙", 18, INK, 600))
+    texts.append(text(48, wall_label_y, wall_title, 18, INK, 600))
     ten = sum(1 for r in crowns if cell(r, "星级") == "10")
-    texts.append(text(48 + 108, wall_label_y, f"★10 {ten} 张 · ★9 {len(crowns) - ten} 张", 13, DIM))
+    texts.append(text(48 + 18 * len(wall_title) + 16, wall_label_y,
+                      f"★10 {ten} 张 · ★9 {len(crowns) - ten} 张", 13, DIM))
 
     grid_top = wall_label_y + 30
     for index, row in enumerate(crowns):
@@ -824,12 +898,14 @@ def build_crowns(history, rows):
         x = 48 + col * cell_w
         y = grid_top + line * cell_h
         is_ten = cell(row, "星级") == "10"
-        if is_ten:
+        is_rainbow = cell(row, "皇冠") == "虹"
+        color = RAINBOW if is_rainbow else GOLD
+        if is_ten or is_rainbow:
             body.append(f'<rect x="{x:.1f}" y="{y - 24}" width="{cell_w - 10:.1f}" height="46" rx="8" '
-                        f'fill="{GOLD}" fill-opacity="0.10" stroke="{GOLD}" stroke-opacity="0.5"/>')
-        (glow if is_ten else body).append(crown_icon(x + 14, y - 8, 0.8))
+                        f'fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-opacity="0.5"/>')
+        (glow if is_ten or is_rainbow else body).append(crown_icon(x + 14, y - 8, 0.8, color))
         title = clip(cell(row, "曲名"), cell_w - 52, 13)
-        texts.append(text(x + 30, y - 2, title, 13, GOLD if is_ten else INK, 600))
+        texts.append(text(x + 30, y - 2, title, 13, color if is_ten or is_rainbow else INK, 600))
         texts.append(text(x + 30, y + 14,
                           f"★{cell(row, '星级')} {cell(row, '谱面')}", 11, DIM))
 
@@ -838,7 +914,7 @@ def build_crowns(history, rows):
     texts.append(text(width - 48, min(footer_y, height - 18),
                       "统计自 records/9-10-star-progress.csv", 11, DIM, 400, "end"))
 
-    panels = [(32, 136, 1136, 108), (32, wall_label_y - 12, 1136, rows_n * cell_h + 34)]
+    panels.append((32, wall_label_y + 2, 1136, rows_n * cell_h + 20))
     return {
         "name": "crowns-dashboard",
         "width": width, "height": height,
@@ -881,7 +957,8 @@ def main():
         if missing:
             warn(f"{card['name']} 缺少素材：{missing}")
         out = ASSETS / f"{card['name']}.png"
-        render_html_to_png(compose(card), out, card["width"], card["height"], SCALE)
+        render_html_to_png(compose(card), out, card["width"], card["height"], SCALE,
+                           max_bytes=MAX_PNG_BYTES)
         print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB")
 
     for stale in ASSETS.glob("*-dashboard.svg"):

@@ -34,10 +34,12 @@ def render_html_to_png(
     width: int,
     height: int,
     scale: int = 2,
+    *,
+    max_bytes: int | None = None,
 ) -> Path:
     """把 HTML 字符串渲染成 width×height 的 PNG，像素尺寸为 width*scale × height*scale。
 
-    HTML 中的相对路径按 output_path 所在目录解析，可直接引用 assets/ 下的图片。
+    HTML 中的相对路径按 output_path 所在目录解析。可用 max_bytes 限制产物大小。
     """
     output_path = Path(output_path).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -68,12 +70,15 @@ def render_html_to_png(
         if result.returncode != 0 or not shot.is_file():
             message = (result.stderr or result.stdout).decode("utf-8", "replace").strip()
             raise RuntimeError(f"浏览器渲染失败（退出码 {result.returncode}）。{message[-800:]}")
+        _verify(shot, width * scale, height * scale)
+        size = shot.stat().st_size
+        if max_bytes is not None and size > max_bytes:
+            raise RuntimeError(f"{output_path.name} 有 {size} 字节，超过上限 {max_bytes} 字节。")
         shutil.move(str(shot), output_path)
     finally:
         source.unlink(missing_ok=True)
         shutil.rmtree(workdir, ignore_errors=True)
 
-    _verify(output_path, width * scale, height * scale)
     return output_path
 
 
