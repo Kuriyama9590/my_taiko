@@ -830,9 +830,10 @@ def build_crowns(history, rows):
         caption += f" · 虹冠 {rainbow} 张"
     wall_title = "金冠与虹冠荣誉墙" if rainbow else "金冠荣誉墙"
 
-    cols = 5
+    # 三列可放下本期最长的中文曲名，第二行留给谱面和实分。
+    cols = 3
     cell_w = 1104 / cols
-    cell_h = 54
+    cell_h = 52
     rows_n = math.ceil(len(crowns) / cols) if crowns else 0
 
     wall_label_y = 150
@@ -840,7 +841,7 @@ def build_crowns(history, rows):
     milestones = session.get("milestones") or []
     if session:
         extra = max(0, len(milestones) - 2) * 24
-        height = 390 + rows_n * cell_h + extra
+        height = 350 + rows_n * cell_h + extra
     else:
         height = 150 + rows_n * cell_h + 70
     width = 1200
@@ -853,16 +854,17 @@ def build_crowns(history, rows):
     body, glow, texts, art = [], [divider(width)], [], [title_art()]
     texts.append(text(TITLE_X, 66, f"最新出勤与{wall_title}" if session else wall_title,
                       24, INK, 600))
-    texts.append(text(width - 48, 66, caption, 14, DIM, 400, "end"))
+    stamp = session.get("date") or history["snapshots"][-1]["date"]
+    texts.append(text(width - 48, 66, f"{stamp} · {caption}", 14, DIM, 400, "end"))
 
     if session:
         stats = [("游玩局数", "plays"), ("涉及谱面", "charts"),
-                 ("新增成绩", "new_charts"), ("刷新最高分", "improved")]
+                 ("新增成绩", "new_charts"), ("新增通关", "new_clears"), ("刷新最高分", "improved")]
         shown = [(label, session[key]) for label, key in stats
                  if isinstance(session.get(key), (int, float))]
         for slot, (label, value) in enumerate(shown):
-            x = 48 + slot * 132
-            texts.append(text(x, 176, label, 12, DIM))
+            x = 48 + slot * 112
+            texts.append(text(x, 176, label, 14, DIM))
             texts.append(text(x, 212, str(int(value)), 26, INK, 600))
         panels.append((32, 136, 1136, 108 + extra))
         body.append(f'<line x1="612" y1="150" x2="612" y2="{236 + extra}" stroke="{HAIRLINE}"/>')
@@ -904,10 +906,13 @@ def build_crowns(history, rows):
             body.append(f'<rect x="{x:.1f}" y="{y - 24}" width="{cell_w - 10:.1f}" height="46" rx="8" '
                         f'fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-opacity="0.5"/>')
         (glow if is_ten or is_rainbow else body).append(crown_icon(x + 14, y - 8, 0.8, color))
-        title = clip(cell(row, "曲名"), cell_w - 52, 13)
-        texts.append(text(x + 30, y - 2, title, 13, color if is_ten or is_rainbow else INK, 600))
-        texts.append(text(x + 30, y + 14,
-                          f"★{cell(row, '星级')} {cell(row, '谱面')}", 11, DIM))
+        title = clip(cell(row, "曲名"), cell_w - 52, 15)
+        texts.append(text(x + 30, y - 2, title, 15, color if is_ten or is_rainbow else INK, 600))
+        info = f"★{cell(row, '星级')} {cell(row, '谱面')}"
+        score = cell(row, "菌菌查到的机台最高分")
+        if score:
+            info += f"  ·  {int(score):,} 分"
+        texts.append(text(x + 30, y + 16, info, 12, DIM))
 
     footer_y = grid_top + rows_n * cell_h + 30
     texts.append(seal(48, height - 32))

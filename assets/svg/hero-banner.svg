@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320"
   role="img" aria-labelledby="title desc">
-<title id="title">太鼓成绩日志</title><desc id="desc">2026-12-12 · Rating V2 8.44 · 七段</desc>
+<title id="title">太鼓成绩日志</title><desc id="desc">2026-12-12 · Rating V2 8.44 · 七段 · 金冠 23 张</desc>
 <defs>
 <linearGradient id="night" x2=".96" y2=".35" gradientUnits="objectBoundingBox">
   <stop stop-color="#101a2f"/><stop offset=".55" stop-color="#0c1324"/><stop offset="1" stop-color="#20263d"/>
@@ -18,7 +18,16 @@
     <path d="M0 24a24 24 0 0 1 48 0M5 24a19 19 0 0 1 38 0M10 24a14 14 0 0 1 28 0M15 24a9 9 0 0 1 18 0"/>
   </g>
 </pattern>
-
+<style>
+.bachi { animation: strike 3.2s ease-in-out infinite }
+.echo { transform-box:fill-box; transform-origin:center; animation: echo 3.2s ease-out infinite; opacity:0 }
+@keyframes strike {
+  0%,27%,100% {transform:rotate(0)}
+  9% {transform:rotate(11deg)}
+  14% {transform:rotate(-14deg)}
+}
+@keyframes echo { 0%,13% {opacity:0;transform:scale(.55)} 14% {opacity:.82} 41%,100% {opacity:0;transform:scale(1.24)} }
+</style>
 <radialGradient id="skin"><stop stop-color="#fcf0d1"/><stop offset=".72" stop-color="#ead4a8"/><stop offset="1" stop-color="#c3a079"/></radialGradient>
 <radialGradient id="halo"><stop stop-color="#e26551" stop-opacity=".25"/><stop offset=".63" stop-color="#794555" stop-opacity=".14"/><stop offset="1" stop-color="#111728" stop-opacity="0"/></radialGradient>
 <linearGradient id="ink" x2="1" y2=".4"><stop stop-color="#fff7e4"/><stop offset=".6" stop-color="#f8dfb0"/><stop offset="1" stop-color="#e9b773"/></linearGradient>
@@ -48,11 +57,13 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
 <rect width="1200" height="320" rx="12" fill="url(#night)"/>
 <rect x="1.5" y="1.5" width="1197" height="317" rx="11" fill="none" stroke="#ac8859" stroke-opacity=".65"/>
 
-<path d="M608 314L920 3H1192V315Z" fill="url(#waves)" opacity=".16"/>
+<path d="M688 314L921 3H1192V315Z" fill="url(#waves)" opacity=".18"/>
+<g opacity=".7"><g transform="translate(669 91)"><g class="burst" style="animation-delay:-2s" fill="none" stroke="#eaa35f" stroke-width="1.8" stroke-linecap="round"><path d="M11.0 0.0L46.0 0.0"/><circle cx="52.0" cy="0.0" r="1" fill="#eaa35f"/><path d="M10.5 3.4L31.5 10.2"/><circle cx="37.2" cy="12.1" r="1" fill="#eaa35f"/><path d="M8.9 6.5L37.2 27.0"/><circle cx="42.1" cy="30.6" r="1" fill="#eaa35f"/><path d="M6.5 8.9L19.5 26.8"/><circle cx="23.0" cy="31.6" r="1" fill="#eaa35f"/><path d="M3.4 10.5L14.2 43.7"/><circle cx="16.1" cy="49.5" r="1" fill="#eaa35f"/><path d="M0.0 11.0L0.0 33.1"/><circle cx="0.0" cy="39.1" r="1" fill="#eaa35f"/><path d="M-3.4 10.5L-14.2 43.7"/><circle cx="-16.1" cy="49.5" r="1" fill="#eaa35f"/><path d="M-6.5 8.9L-19.5 26.8"/><circle cx="-23.0" cy="31.6" r="1" fill="#eaa35f"/><path d="M-8.9 6.5L-37.2 27.0"/><circle cx="-42.1" cy="30.6" r="1" fill="#eaa35f"/><path d="M-10.5 3.4L-31.5 10.2"/><circle cx="-37.2" cy="12.1" r="1" fill="#eaa35f"/><path d="M-11.0 0.0L-46.0 0.0"/><circle cx="-52.0" cy="0.0" r="1" fill="#eaa35f"/><path d="M-10.5 -3.4L-31.5 -10.2"/><circle cx="-37.2" cy="-12.1" r="1" fill="#eaa35f"/><path d="M-8.9 -6.5L-37.2 -27.0"/><circle cx="-42.1" cy="-30.6" r="1" fill="#eaa35f"/><path d="M-6.5 -8.9L-19.5 -26.8"/><circle cx="-23.0" cy="-31.6" r="1" fill="#eaa35f"/><path d="M-3.4 -10.5L-14.2 -43.7"/><circle cx="-16.1" cy="-49.5" r="1" fill="#eaa35f"/><path d="M-0.0 -11.0L-0.0 -33.1"/><circle cx="-0.0" cy="-39.1" r="1" fill="#eaa35f"/><path d="M3.4 -10.5L14.2 -43.7"/><circle cx="16.1" cy="-49.5" r="1" fill="#eaa35f"/><path d="M6.5 -8.9L19.5 -26.8"/><circle cx="23.0" cy="-31.6" r="1" fill="#eaa35f"/><path d="M8.9 -6.5L37.2 -27.0"/><circle cx="42.1" cy="-30.6" r="1" fill="#eaa35f"/><path d="M10.5 -3.4L31.5 -10.2"/><circle cx="37.2" cy="-12.1" r="1" fill="#eaa35f"/></g></g><g transform="translate(1151 262)"><g class="burst" style="animation-delay:-1.2s" fill="none" stroke="#80ede2" stroke-width="1.8" stroke-linecap="round"><path d="M8.6 0.0L36.0 0.0"/><circle cx="42.0" cy="0.0" r="1" fill="#80ede2"/><path d="M8.2 2.7L24.7 8.0"/><circle cx="30.4" cy="9.9" r="1" fill="#80ede2"/><path d="M7.0 5.1L29.1 21.2"/><circle cx="34.0" cy="24.7" r="1" fill="#80ede2"/><path d="M5.1 7.0L15.2 21.0"/><circle cx="18.8" cy="25.8" r="1" fill="#80ede2"/><path d="M2.7 8.2L11.1 34.2"/><circle cx="13.0" cy="39.9" r="1" fill="#80ede2"/><path d="M0.0 8.6L0.0 25.9"/><circle cx="0.0" cy="31.9" r="1" fill="#80ede2"/><path d="M-2.7 8.2L-11.1 34.2"/><circle cx="-13.0" cy="39.9" r="1" fill="#80ede2"/><path d="M-5.1 7.0L-15.2 21.0"/><circle cx="-18.8" cy="25.8" r="1" fill="#80ede2"/><path d="M-7.0 5.1L-29.1 21.2"/><circle cx="-34.0" cy="24.7" r="1" fill="#80ede2"/><path d="M-8.2 2.7L-24.7 8.0"/><circle cx="-30.4" cy="9.9" r="1" fill="#80ede2"/><path d="M-8.6 0.0L-36.0 0.0"/><circle cx="-42.0" cy="0.0" r="1" fill="#80ede2"/><path d="M-8.2 -2.7L-24.7 -8.0"/><circle cx="-30.4" cy="-9.9" r="1" fill="#80ede2"/><path d="M-7.0 -5.1L-29.1 -21.2"/><circle cx="-34.0" cy="-24.7" r="1" fill="#80ede2"/><path d="M-5.1 -7.0L-15.2 -21.0"/><circle cx="-18.8" cy="-25.8" r="1" fill="#80ede2"/><path d="M-2.7 -8.2L-11.1 -34.2"/><circle cx="-13.0" cy="-39.9" r="1" fill="#80ede2"/><path d="M-0.0 -8.6L-0.0 -25.9"/><circle cx="-0.0" cy="-31.9" r="1" fill="#80ede2"/><path d="M2.7 -8.2L11.1 -34.2"/><circle cx="13.0" cy="-39.9" r="1" fill="#80ede2"/><path d="M5.1 -7.0L15.2 -21.0"/><circle cx="18.8" cy="-25.8" r="1" fill="#80ede2"/><path d="M7.0 -5.1L29.1 -21.2"/><circle cx="34.0" cy="-24.7" r="1" fill="#80ede2"/><path d="M8.2 -2.7L24.7 -8.0"/><circle cx="30.4" cy="-9.9" r="1" fill="#80ede2"/></g></g></g>
 <ellipse cx="951" cy="166" rx="238" ry="167" fill="url(#halo)"/>
-<g fill="none" stroke="#e0ae79" opacity=".48">
+<g fill="none" stroke="#e0ae79" opacity=".65">
   <circle cx="956" cy="175" r="125" stroke-dasharray="232 13 38 9" stroke-width="1.5"/>
-  <circle class="ripple" cx="956" cy="175" r="137"/>
+  <circle class="echo" cx="945" cy="181" r="128" stroke="#ff8461" stroke-width="3"/>
+  <circle class="echo" cx="945" cy="181" r="128" stroke="#5ce3db" stroke-width="3" style="animation-delay:-1.6s"/>
 </g>
 <g transform="translate(784 2) scale(0.59)"><g class="sway">
   <path d="M0 0v20" stroke="#c2a575" stroke-width="2"/>
@@ -91,16 +102,23 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
   <g transform="translate(-24 0) scale(1.35)" fill="#aa373b"><path transform="rotate(0)" d="M0 -31C19 -34 33 -18 32 -1C28 -13 17 -19 10 -15C8 -9 2 -7 -4 -10C-14 -15 -11 -28 0 -31Z"/><path transform="rotate(120)" d="M0 -31C19 -34 33 -18 32 -1C28 -13 17 -19 10 -15C8 -9 2 -7 -4 -10C-14 -15 -11 -28 0 -31Z"/><path transform="rotate(240)" d="M0 -31C19 -34 33 -18 32 -1C28 -13 17 -19 10 -15C8 -9 2 -7 -4 -10C-14 -15 -11 -28 0 -31Z"/></g>
 </g>
 <g stroke-linejoin="round" stroke="#9d734f" stroke-width="2">
-  <path d="M965 97L1021 20Q1024 16 1029 19Q1032 22 1029 26L972 103Q968 108 965 104Q962 102 965 97Z" fill="url(#metal)"/>
-  <path d="M983 113L1094 51Q1099 48 1102 53Q1104 56 1100 59L987 120Q982 122 980 118Q979 115 983 113Z" fill="url(#metal)"/>
-</g><g transform="translate(688 60) rotate(24) scale(1)"><path class="petal" style="animation-delay:-0.0s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(750 133) rotate(-68) scale(0.8)"><path class="petal" style="animation-delay:-0.7s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(821 263) rotate(80) scale(0.66)"><path class="petal" style="animation-delay:-1.4s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(1090 218) rotate(150) scale(0.72)"><path class="petal" style="animation-delay:-2.0999999999999996s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(1102 149) rotate(-10) scale(0.8)"><path class="petal" style="animation-delay:-2.8s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(708 242) rotate(80) scale(0.52)"><path class="petal" style="animation-delay:-3.5s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g>
+  <path class="bachi" style="transform-origin:1026px 22px" d="M965 97L1021 20Q1024 16 1029 19Q1032 22 1029 26L972 103Q968 108 965 104Q962 102 965 97Z" fill="url(#metal)"/>
+  <path class="bachi" style="transform-origin:1098px 55px;animation-delay:-1.6s" d="M983 113L1094 51Q1099 48 1102 53Q1104 56 1100 59L987 120Q982 122 980 118Q979 115 983 113Z" fill="url(#metal)"/>
+</g><g transform="translate(688 60) rotate(24) scale(1)"><path class="petal" style="animation-delay:-0.0s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(750 133) rotate(-68) scale(0.8)"><path class="petal" style="animation-delay:-0.7s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(821 263) rotate(80) scale(0.66)"><path class="petal" style="animation-delay:-1.4s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(1090 218) rotate(150) scale(0.72)"><path class="petal" style="animation-delay:-2.0999999999999996s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(1102 149) rotate(-10) scale(0.8)"><path class="petal" style="animation-delay:-2.8s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g><g transform="translate(625 122) rotate(80) scale(0.65)"><path class="petal" style="animation-delay:-3.5s" d="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g>
 <path d="M59 58h32m-26 -6h20" fill="none" stroke="#ed8c69" stroke-width="3"/>
 <text x="105" y="63" font-size="19" fill="#e3cda9" text-anchor="start" class="" style="letter-spacing:2px">国服魔王  /  表谱・里谱</text>
+<text x="498" y="63" font-size="20" fill="#e3cda9" text-anchor="end" class="digits" style="letter-spacing:1.5px">2026.12.12</text>
 <text x="58" y="149" font-size="70" fill="url(#ink)" text-anchor="start" class="serif" style="letter-spacing:3px">太鼓成绩日志</text>
+<g transform="translate(545 122) rotate(6)">
+  <rect x="-17" y="-30" width="34" height="63" rx="4" fill="#c83935"/>
+  <rect x="-14" y="-27" width="28" height="57" rx="2" fill="none" stroke="#ffdfb4"/>
+  <text x="0" y="-4" font-size="22" fill="#fff1d6" text-anchor="middle" class="serif" style="">阿</text>
+  <text x="0" y="22" font-size="22" fill="#fff1d6" text-anchor="middle" class="serif" style="">言</text>
+</g>
 <g class="motion-only" clip-path="url(#letters)"><rect x="-160" y="77" width="125" height="80" fill="url(#shine)">
   <animate attributeName="x" values="-160;540;540" keyTimes="0;.38;1" dur="7s" repeatCount="indefinite"/>
 </rect></g>
-<path d="M61 180H692M61 287H692" stroke="url(#metal)" stroke-opacity=".6"/>
-<path d="M200 204v64M332 204v64M508 204v64" stroke="#bfa373" opacity=".42"/>
-<text x="62" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">RATING V2</text><text x="62" y="264" font-size="38" fill="#ffe3a8" text-anchor="start" class="digits" style="">8.44</text><text x="226" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">段位</text><text x="226" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">七段</text><text x="356" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">★9 通关</text><text x="356" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">315/315</text><text x="534" y="218" font-size="15" fill="#d6c6aa" text-anchor="start" class="" style="letter-spacing:1.2px">★10 通关</text><text x="534" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">177/361</text>
+<path d="M61 180H763M61 287H763" stroke="url(#metal)" stroke-opacity=".6"/>
+<path d="M191 204v64M314 204v64M494 204v64M672 204v64" stroke="#bfa373" opacity=".42"/>
+<text x="62" y="218" font-size="18" fill="#e2cfaf" text-anchor="start" class="" style="letter-spacing:1px">RATING V2</text><text x="62" y="264" font-size="38" fill="#ffda87" text-anchor="start" class="digits" style="">8.44</text><text x="218" y="218" font-size="18" fill="#e2cfaf" text-anchor="start" class="" style="letter-spacing:1px">段位</text><text x="218" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">七段</text><text x="339" y="218" font-size="18" fill="#e2cfaf" text-anchor="start" class="" style="letter-spacing:1px">★9 通关</text><text x="339" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">315/315</text><text x="517" y="218" font-size="18" fill="#e2cfaf" text-anchor="start" class="" style="letter-spacing:1px">★10 通关</text><text x="517" y="264" font-size="38" fill="#f3eede" text-anchor="start" class="digits" style="">177/361</text><text x="697" y="218" font-size="18" fill="#e2cfaf" text-anchor="start" class="" style="letter-spacing:1px">金冠</text><text x="697" y="264" font-size="38" fill="#ffda87" text-anchor="start" class="digits" style="">23</text>
 </svg>

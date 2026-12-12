@@ -138,6 +138,11 @@ def load_data(records=RECORDS):
     top20 = sorted(board["entries"], key=lambda entry: entry["rank"])
     if [entry["rank"] for entry in top20] != list(range(1, 21)):
         raise ValueError("Top 20 榜单名次不完整或重复")
+    if (board["date"] != latest["date"] or board["overall"] != latest["rating"]
+            or board["floor"] != latest.get("top20_floor") or board["floor"] != top20[-1]["rating"]):
+        raise ValueError("请同步更新 Top 20 榜单与最新快照的日期、总分和入榜线")
+    if any(a["rating"] < b["rating"] for a, b in zip(top20, top20[1:])):
+        raise ValueError("Top 20 榜单未按单曲 Rating 降序排列")
     progress = load_progress(records)
     by_tier = defaultdict(list)
     for chart in progress:
@@ -154,7 +159,7 @@ def load_data(records=RECORDS):
             "top20Floor": latest.get("top20_floor"), "stars": star_counts,
             "gold": sum(s["gold"] for s in star_counts.values()),
             "rainbow": sum(s["rainbow"] for s in star_counts.values()),
-            "session": next((s["session"] for s in reversed(history) if s.get("session")), None),
+            "session": latest.get("session"),
         },
         "ratingHistory": history, "top20": top20, "progress": progress,
         "tiers": tiers, "crowns": crowns,
@@ -273,8 +278,8 @@ def drum():
   <g transform="translate(-24 0) scale(1.35)" fill="#aa373b">{tomoe}</g>
 </g>
 <g stroke-linejoin="round" stroke="#9d734f" stroke-width="2">
-  <path d="M965 97L1021 20Q1024 16 1029 19Q1032 22 1029 26L972 103Q968 108 965 104Q962 102 965 97Z" fill="url(#metal)"/>
-  <path d="M983 113L1094 51Q1099 48 1102 53Q1104 56 1100 59L987 120Q982 122 980 118Q979 115 983 113Z" fill="url(#metal)"/>
+  <path class="bachi" style="transform-origin:1026px 22px" d="M965 97L1021 20Q1024 16 1029 19Q1032 22 1029 26L972 103Q968 108 965 104Q962 102 965 97Z" fill="url(#metal)"/>
+  <path class="bachi" style="transform-origin:1098px 55px;animation-delay:-1.6s" d="M983 113L1094 51Q1099 48 1102 53Q1104 56 1100 59L987 120Q982 122 980 118Q979 115 983 113Z" fill="url(#metal)"/>
 </g>'''
 
 
@@ -294,46 +299,64 @@ def hero(data):
     s = data["summary"]
     title = "太鼓成绩日志"
     cutout = label(58, 149, title, 70, "#fff", klass="serif", style="letter-spacing:3px")
-    defs = f'''
+    defs = '''<style>
+.bachi { animation: strike 3.2s ease-in-out infinite }
+.echo { transform-box:fill-box; transform-origin:center; animation: echo 3.2s ease-out infinite; opacity:0 }
+@keyframes strike {
+  0%,27%,100% {transform:rotate(0)}
+  9% {transform:rotate(11deg)}
+  14% {transform:rotate(-14deg)}
+}
+@keyframes echo { 0%,13% {opacity:0;transform:scale(.55)} 14% {opacity:.82} 41%,100% {opacity:0;transform:scale(1.24)} }
+</style>''' + f'''
 <radialGradient id="skin"><stop stop-color="#fcf0d1"/><stop offset=".72" stop-color="#ead4a8"/><stop offset="1" stop-color="#c3a079"/></radialGradient>
 <radialGradient id="halo"><stop stop-color="#e26551" stop-opacity=".25"/><stop offset=".63" stop-color="#794555" stop-opacity=".14"/><stop offset="1" stop-color="#111728" stop-opacity="0"/></radialGradient>
 <linearGradient id="ink" x2="1" y2=".4"><stop stop-color="#fff7e4"/><stop offset=".6" stop-color="#f8dfb0"/><stop offset="1" stop-color="#e9b773"/></linearGradient>
 <linearGradient id="shine"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffce8" stop-opacity=".82"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <clipPath id="letters">{cutout}</clipPath>'''
     rows = []
-    for x, star in ((356, "9"), (534, "10")):
+    for x, star in ((339, "9"), (517, "10")):
         p = s["stars"][star]
         rows.append((x, f"★{star} 通关", f"{p['cleared']}/{p['total']}"))
     stats = []
     for x, name, value in [(62, "RATING V2", f"{s['rating']:.2f}"),
-                            (226, "段位", s["dan"] or "—"), *rows]:
-        stats.append(label(x, 218, name, 15, "#d6c6aa", style="letter-spacing:1.2px"))
-        stats.append(label(x, 264, value, 38, "#ffe3a8" if x == 62 else "#f3eede", klass="digits"))
+                            (218, "段位", s["dan"] or "—"), *rows, (697, "金冠", s["gold"])]:
+        stats.append(label(x, 218, name, 18, "#e2cfaf", style="letter-spacing:1px"))
+        stats.append(label(x, 264, value, 38, "#ffda87" if x in (62, 697) else "#f3eede", klass="digits"))
     petals = []
     for i, (x, y, angle, size) in enumerate(((688, 60, 24, 1), (750, 133, -68, .8),
                                              (821, 263, 80, .66), (1090, 218, 150, .72),
-                                             (1102, 149, -10, .8), (708, 242, 80, .52))):
+                                             (1102, 149, -10, .8), (625, 122, 80, .65))):
         petals.append(f'<g transform="translate({x} {y}) rotate({angle}) scale({size})">'
                       f'<path class="petal" style="animation-delay:-{i * .7}s" '
                       'd="M0 0Q-13 -2 -14 -12L-9 -11L-7 -16Q2 -12 0 0Z" fill="#f3a6a4"/></g>')
-    return plate(320, title, f"{s['date']} · Rating V2 {s['rating']:.2f} · {s['dan'] or '段位未记录'}",
+    return plate(320, title, f"{s['date']} · Rating V2 {s['rating']:.2f} · {s['dan'] or '段位未记录'} · 金冠 {s['gold']} 张",
                  f'''
-<path d="M608 314L920 3H1192V315Z" fill="url(#waves)" opacity=".16"/>
+<path d="M688 314L921 3H1192V315Z" fill="url(#waves)" opacity=".18"/>
+<g opacity=".7">{firework(669, 91, 46, '#eaa35f', 2)}{firework(1151, 262, 36, '#80ede2', 1.2)}</g>
 <ellipse cx="951" cy="166" rx="238" ry="167" fill="url(#halo)"/>
-<g fill="none" stroke="#e0ae79" opacity=".48">
+<g fill="none" stroke="#e0ae79" opacity=".65">
   <circle cx="956" cy="175" r="125" stroke-dasharray="232 13 38 9" stroke-width="1.5"/>
-  <circle class="ripple" cx="956" cy="175" r="137"/>
+  <circle class="echo" cx="945" cy="181" r="128" stroke="#ff8461" stroke-width="3"/>
+  <circle class="echo" cx="945" cy="181" r="128" stroke="#5ce3db" stroke-width="3" style="animation-delay:-1.6s"/>
 </g>
 {lantern(784, 2, .59)}{lantern(1134, 2, .83)}
 {drum()}{''.join(petals)}
 <path d="M59 58h32m-26 -6h20" fill="none" stroke="#ed8c69" stroke-width="3"/>
 {label(105, 63, "国服魔王  /  表谱・里谱", 19, "#e3cda9", style="letter-spacing:2px")}
+{label(498, 63, s['date'].replace('-', '.'), 20, "#e3cda9", anchor="end", klass="digits", style="letter-spacing:1.5px")}
 {label(58, 149, title, 70, "url(#ink)", klass="serif", style="letter-spacing:3px")}
+<g transform="translate(545 122) rotate(6)">
+  <rect x="-17" y="-30" width="34" height="63" rx="4" fill="#c83935"/>
+  <rect x="-14" y="-27" width="28" height="57" rx="2" fill="none" stroke="#ffdfb4"/>
+  {label(0,-4,"阿",22,"#fff1d6",anchor="middle",klass="serif")}
+  {label(0,22,"言",22,"#fff1d6",anchor="middle",klass="serif")}
+</g>
 <g class="motion-only" clip-path="url(#letters)"><rect x="-160" y="77" width="125" height="80" fill="url(#shine)">
   <animate attributeName="x" values="-160;540;540" keyTimes="0;.38;1" dur="7s" repeatCount="indefinite"/>
 </rect></g>
-<path d="M61 180H692M61 287H692" stroke="url(#metal)" stroke-opacity=".6"/>
-<path d="M200 204v64M332 204v64M508 204v64" stroke="#bfa373" opacity=".42"/>
+<path d="M61 180H763M61 287H763" stroke="url(#metal)" stroke-opacity=".6"/>
+<path d="M191 204v64M314 204v64M494 204v64M672 204v64" stroke="#bfa373" opacity=".42"/>
 {''.join(stats)}''', defs)
 
 
@@ -353,7 +376,7 @@ def pages_cta(data):
   <path d="M-4 -10L9 0L-4 10Z" fill="#fff1d3"/>
 </g>
 {label(119, 72, "进入夜祭互动鼓台", 43, klass="serif")}
-{label(714, 66, str(len(data['progress'])) + ' 张谱面星图', 24, '#e1caa2')}
+{label(986, 65, '16 拍挑战　·　' + str(len(data['progress'])) + ' 张谱面', 27, '#e1caa2', anchor='end')}
 <path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>''')
 
 

@@ -56,6 +56,6 @@ text { font-family: 'Segoe UI','Microsoft YaHei','PingFang SC','Noto Sans CJK SC
   <path d="M-4 -10L9 0L-4 10Z" fill="#fff1d3"/>
 </g>
 <text x="119" y="72" font-size="43" fill="#f8edda" text-anchor="start" class="serif" style="">进入夜祭互动鼓台</text>
-<text x="714" y="66" font-size="24" fill="#e1caa2" text-anchor="start" class="" style="">676 张谱面星图</text>
+<text x="986" y="65" font-size="27" fill="#e1caa2" text-anchor="end" class="" style="">16 拍挑战　·　676 张谱面</text>
 <path d="M1043 55h85m-17 -15l17 15l-17 15" stroke="#fbd69a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

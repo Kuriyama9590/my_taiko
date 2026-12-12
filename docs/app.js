@@ -101,7 +101,9 @@ function setupHistory() {
       return row;
     }));
     const floor = other.top20_floor == null ? "未记录" : num(other.top20_floor);
-    byId("rating-diff").textContent = "对比日 Rating " + num(other.rating) + "，前 20 末位 " + floor + "。最新末位 " + num(latest.top20_floor) + "。";
+    const diff = latest.rating - other.rating;
+    const delta = diff > 0 ? "+" + num(diff) : num(diff);
+    byId("rating-diff").textContent = "Rating " + num(other.rating) + " → " + num(latest.rating) + "（" + delta + "）　前 20 末位 " + floor + " → " + num(latest.top20_floor);
   }
   select.addEventListener("change", render);
   render();
@@ -117,6 +119,9 @@ function setupRanks() {
     head.append(node("span", "第 " + (entry.rank ?? index + 1) + " 位"), node("b", num(entry.rating)));
     const meta = ["★" + entry.stars, entry.face, Number.isFinite(entry.acc) ? "准度 " + num(entry.acc) + "%" : ""].filter(Boolean);
     card.append(head, node("h3", entry.title), node("small", meta.join("　")));
+    if ([entry.good,entry.ok,entry.ng].every(Number.isFinite)) {
+      card.append(node("div", entry.good + " 良　" + entry.ok + " 可　" + entry.ng + " 不可", "rank-judgment"));
+    }
     card.hidden = index >= 6;
     ranks.append(card);
   });
@@ -148,11 +153,18 @@ function setupRanks() {
 function setupAtlas() {
   const songs = list(data.progress);
   const tiers = byId("tier"), star = byId("star"), crown = byId("crown"), query = byId("query");
+  const status = byId("status");
   for (const tier of list(data.tiers)) tiers.add(new Option(tier.tier, tier.tier));
   const stars = byId("stars"), detail = byId("song-detail");
   let matches = [], selection = -1;
   const crownType = row => ["金", "银", "虹"].includes(row.crown) ? row.crown : "无";
-  const colors = {金:"gold", 银:"silver", 虹:"rainbow", 无:"none"};
+  const colors = {金:"gold", 银:"silver", 虹:"rainbow", 无:"clear"};
+  const slot = row => row.tier + " · " + row.slotRow + " 行 " + row.slotColumn + " 列";
+  if (songs.some(row => row.status === "已通关" && crownType(row) === "无")) {
+    const legend = node("span","通关无冠");
+    legend.prepend(node("i",null,"swatch clear"));
+    document.querySelector(".atlas-legend").append(legend);
+  }
   function show(index) {
     const row = matches[index];
     if (!row) return;
@@ -164,11 +176,13 @@ function setupAtlas() {
     selection = index;
     stars.children[index].setAttribute("aria-pressed", true);
     stars.children[index].tabIndex = 0;
-    const fields = [["状态",row.status],["皇冠",crownType(row) === "无" ? "无冠" : crownType(row) + "冠"],["档位",row.tier],["机台最高分",row.score?.toLocaleString("zh-CN")],["游玩次数",row.plays]];
+    const fields = [["状态",row.status],["皇冠",crownType(row) === "无" ? "无冠" : crownType(row) + "冠"],["档位",slot(row)],["机台最高分",row.score?.toLocaleString("zh-CN")],["游玩次数",row.plays]];
     if ([row.good,row.ok,row.ng].every(Number.isFinite)) fields.push(["良 / 可 / 不可",[row.good,row.ok,row.ng].join(" / ")]);
     const dl = node("dl");
     for (const [label, value] of fields) dl.append(node("dt", label), node("dd", value ?? "—"));
     detail.replaceChildren(node("small", "★" + row.stars + "　" + row.face), node("h3", row.title), dl);
+    if (row.author) dl.before(node("p",row.author,"song-author"));
+    if (row.titleNote) detail.append(node("p",row.titleNote,"song-note"));
   }
   function filter() {
     const term = query.value.trim().normalize("NFKC").toLocaleLowerCase();
@@ -177,12 +191,14 @@ function setupAtlas() {
       (!star.value || String(row.stars) === star.value) &&
       (!tiers.value || (row.stars === 10 && tiers.value === row.tier)) &&
       (!crown.value || crown.value === crownType(row)) &&
-      (!term || [row.title,row.titleJp].some(title => String(title || "").normalize("NFKC").toLocaleLowerCase().includes(term))));
+      (!status.value || status.value === row.status) &&
+      (!term || [row.title,row.titleJp,row.author].some(title => String(title || "").normalize("NFKC").toLocaleLowerCase().includes(term))));
     byId("result-count").textContent = matches.length + " / " + songs.length + " 张谱面";
     selection = -1;
     stars.replaceChildren(...matches.map((row, index) => {
-      const dot = node("button", null, "star " + colors[crownType(row)]);
-      dot.title = row.title + "　★" + row.stars + " " + row.face;
+      const color = row.status === "已通关" ? colors[crownType(row)] : row.status === "已玩未通关" ? "failed" : "none";
+      const dot = node("button", null, "star " + color);
+      dot.title = row.title + "　★" + row.stars + " " + row.face + "　" + slot(row) + "　" + row.status;
       dot.setAttribute("aria-label",dot.title);
       dot.setAttribute("aria-pressed",false);
       dot.tabIndex = -1;
@@ -196,7 +212,6 @@ function setupAtlas() {
     const dot = event.target.closest(".star");
     if (dot && Number(dot.dataset.index) !== selection) show(Number(dot.dataset.index));
   }
-  stars.addEventListener("pointerover", event => { if (event.pointerType === "mouse") pick(event); });
   stars.addEventListener("click", event => {
     pick(event);
     const dot = event.target.closest(".star");
@@ -217,17 +232,33 @@ function setupAtlas() {
   });
   query.addEventListener("input",filter);
   crown.addEventListener("change",filter);
+  status.addEventListener("change",filter);
   star.addEventListener("change",() => { if (star.value === "9") tiers.value = ""; filter(); });
   tiers.addEventListener("change",() => { if (tiers.value) star.value = "10"; filter(); });
-  byId("reset").addEventListener("click",()=>{ for (const input of [query,star,crown,tiers]) input.value = ""; filter(); });
+  function reset(tier = "") {
+    query.value = crown.value = status.value = "";
+    tiers.value = tier;
+    star.value = tier ? "10" : "";
+    filter();
+  }
+  byId("reset").addEventListener("click",() => reset());
+  byId("tier-list").addEventListener("click",event => {
+    const button = event.target.closest(".tier-row");
+    if (!button) return;
+    reset(button.dataset.tier);
+    tiers.focus({preventScroll:true});
+    byId("atlas").scrollIntoView();
+  });
   filter();
 }
 
 function showHonors() {
   const tierList = byId("tier-list");
   for (const tier of list(data.tiers)) {
-    const row = node("div", null, "tier-row");
-    const track = node("div", null, "tier-track");
+    const row = node("button", null, "tier-row");
+    row.dataset.tier = tier.tier;
+    row.setAttribute("aria-label","查看 " + tier.tier + " 的 " + tier.total + " 张谱面，已通关 " + tier.cleared + " 张");
+    const track = node("span", null, "tier-track");
     const bar = node("i", null, "tier-fill");
     bar.style.setProperty("--pct", (tier.total ? Math.min(100,tier.cleared / tier.total * 100) : 0) + "%");
     track.append(bar);
@@ -255,9 +286,9 @@ function showHonors() {
 
 function setupAtmosphere() {
   const canvas = byId("atmosphere"), ctx = canvas.getContext("2d");
-  const fx = byId("fx");
+  const fx = byId("fx"), defaultTitle = fx.title;
   const labels = {soft:"柔", strong:"强", off:"关"};
-  let level = reducedMotion.matches ? "off" : "soft";
+  let level = "soft";
   let frame = 0, lastTime = 0, width = 0, height = 0, floaters = [], sparks = [];
   function size() {
     width = window.innerWidth;
@@ -276,7 +307,7 @@ function setupAtmosphere() {
   }
   function loop(time) {
     frame = 0;
-    if (!ctx || document.hidden || level === "off") return;
+    if (!ctx || document.hidden || !motionAllowed()) return;
     // Ambient particles need only 30 frames per second.
     if (time - lastTime < 30) { frame = requestAnimationFrame(loop); return; }
     const dt = Math.min((time - lastTime)/1000, 0.075);
@@ -314,23 +345,30 @@ function setupAtmosphere() {
     frame = requestAnimationFrame(loop);
   }
   function apply() {
-    document.documentElement.dataset.fx = level;
-    fx.querySelector("span").textContent = "特效 · " + labels[level];
-    fx.setAttribute("aria-label","特效强度：" + labels[level] + "，点击切换");
+    const active = reducedMotion.matches ? "off" : level;
+    document.documentElement.dataset.fx = active;
+    fx.disabled = reducedMotion.matches;
+    fx.title = fx.disabled ? "系统已开启减少动态效果，特效已关闭" : defaultTitle;
+    fx.querySelector("span").textContent = "特效 · " + labels[active];
+    fx.setAttribute("aria-label",fx.disabled ? fx.title : "特效强度：" + labels[active] + "，点击切换");
     cancelAnimationFrame(frame); frame = 0;
-    size(); sparks = []; seed();
-    if (ctx && !document.hidden && level !== "off") { lastTime = performance.now(); frame = requestAnimationFrame(loop); }
+    size(); sparks = [];
+    if (ctx && !document.hidden && motionAllowed()) {
+      seed();
+      lastTime = performance.now();
+      frame = requestAnimationFrame(loop);
+    }
   }
   fx.addEventListener("click",() => {
     level = {soft:"strong",strong:"off",off:"soft"}[level];
     apply();
   });
-  reducedMotion.addEventListener("change",() => {level = reducedMotion.matches ? "off" : "soft"; apply();});
+  reducedMotion.addEventListener("change",apply);
   document.addEventListener("visibilitychange",apply);
   window.addEventListener("resize",size);
   apply();
   return function burst(x,y,kind,combo) {
-    if (!ctx || level === "off" || reducedMotion.matches) return;
+    if (!ctx || !motionAllowed()) return;
     const celebration = combo > 0 && combo % 8 === 0;
     const amount = (celebration ? 50 : 14) * (level === "strong" ? 1.5 : 1);
     const palette = celebration ? ["#ffd071","#fc8077","#79e6dc"] : [kind === "don" ? "#ff7771" : "#76eee2","#ffce89"];
@@ -485,15 +523,24 @@ function setupDrum(burst,play) {
     }
     feedback(kind,label);
   }
-  drum.addEventListener("click",event => {
-    if (event.detail === 0) {hit("don");return;}
+  // Judge at contact, including simultaneous touches, before the player lifts a finger.
+  drum.addEventListener("pointerdown",event => {
+    if (event.button !== 0) return;
     const rect = drum.getBoundingClientRect();
     const x = (event.clientX - rect.left - rect.width/2)/(drum.offsetWidth/2);
     const y = (event.clientY - rect.top - rect.height/2)/(drum.offsetHeight/2);
     hit(Math.hypot(x,y) > .70 ? "ka" : "don");
   });
+  drum.addEventListener("click",event => {
+    // Native keyboard and assistive activations have no preceding pointerdown.
+    if (event.detail === 0 && !event.pointerType) hit("don");
+  });
+  drum.addEventListener("keydown",event => {
+    if (event.repeat && event.key === "Enter") event.preventDefault();
+  });
   document.addEventListener("keydown",event => {
     if (event.repeat || event.ctrlKey || event.altKey || event.metaKey || event.isComposing || !keys[event.code]) return;
+    if (document.querySelector("dialog[open]")) return;
     if (event.target instanceof Element && (event.target.isContentEditable || event.target.closest("input,textarea,select"))) return;
     event.preventDefault(); hit(keys[event.code]);
   });

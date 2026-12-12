@@ -23,7 +23,7 @@
   <canvas id="atmosphere" aria-hidden="true"></canvas>
   <header class="site-header"><div class="wrap header-row">
     <a href="#stage" class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-drum"/></svg></span>太鼓成绩日志</a>
-    <nav aria-label="主导航"><a href="#stage">鼓台</a><a href="#history">成绩</a><a href="#atlas">谱面库</a></nav>
+    <nav aria-label="主导航"><a href="#stage">鼓台</a><a href="#history">成绩</a><a href="#atlas">谱面库</a><a href="#tiers">分档</a><a href="#crowns">金冠</a></nav>
     <div class="switches">
       <button id="fx" title="切换特效强度"><svg class="icon"><use href="#i-spark"/></svg><span>特效 · 柔</span></button>
       <button id="sound" title="切换鼓声音效" aria-pressed="false"><svg class="icon"><use href="#i-audio"/></svg><span>音效 · 关</span></button>
@@ -34,7 +34,7 @@
       <div class="festival-scene" aria-hidden="true"><div class="sky-rays"></div><div class="moon-orbit"></div><div class="wave-bank"></div><div class="sakura-branch"></div></div>
       <div class="wrap stage-grid">
         <div class="stage-copy">
-          <div class="stage-mark"><span class="sun"></span> 太鼓の達人 <i></i> 个人成绩簿</div>
+          <div class="stage-mark"><span class="sun"></span> 太鼓の達人 <i></i> 阿言的成绩簿</div>
           <h1 id="stage-title">夜祭鼓台</h1>
           <p class="intro">落槌入拍，敲响今夜的第一声鼓。</p>
           <div class="mode-bar" aria-label="演奏模式"><button id="free" aria-pressed="true">自由击鼓</button><button id="challenge" aria-pressed="false">节拍挑战</button></div>
@@ -67,11 +67,20 @@
       <section class="chapter" id="best" aria-labelledby="best-title"><div class="heading"><div><p class="rubric">单曲 Rating</p><h2 id="best-title">王牌单曲榜</h2></div><span id="best-count"></span></div><ol id="rank-list" class="rank-list"></ol><button id="more-ranks" class="outline-button" hidden aria-expanded="false">展开全部名次</button></section>
       <section class="chapter" id="atlas" aria-labelledby="atlas-title">
         <div class="heading"><div><p class="rubric">★9 / ★10</p><h2 id="atlas-title">谱面星图</h2></div><span id="result-count" role="status"></span></div>
-        <div class="filters"><label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="query" type="search" aria-label="搜索曲名" placeholder="搜索曲名"></label><label>星级<select id="star"><option value="">全部星级</option><option>9</option><option>10</option></select></label><label>皇冠<select id="crown"><option value="">全部皇冠</option><option value="金">金冠</option><option value="银">银冠</option><option value="虹">虹冠</option><option value="无">无冠</option></select></label><label>★10 档位<select id="tier"><option value="">全部档位</option></select></label><button id="reset" class="reset">重置</button></div>
-        <div class="atlas-layout"><div><p class="atlas-hint">每颗星对应一张谱面。点击查看，方向键可逐张浏览。</p><div id="stars" class="stars" role="group" aria-label="谱面星点"></div><div class="chart-legend atlas-legend"><span><i class="swatch gold"></i>金</span><span><i class="swatch silver"></i>银</span><span><i class="swatch rainbow"></i>虹</span><span><i class="swatch none"></i>无冠</span></div></div>
+        <div class="filters">
+          <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="query" type="search" aria-label="搜索曲名或作者" placeholder="搜索曲名或作者"></label>
+          <label>星级<select id="star"><option value="">全部星级</option><option>9</option><option>10</option></select></label>
+          <label>皇冠<select id="crown"><option value="">全部皇冠</option><option value="金">金冠</option><option value="银">银冠</option><option value="虹">虹冠</option><option value="无">无冠</option></select></label>
+          <label>状态<select id="status"><option value="">全部状态</option><option>已通关</option><option>已玩未通关</option><option value="截至快照无记录">无记录</option></select></label>
+          <label>★10 档位<select id="tier"><option value="">全部档位</option></select></label>
+          <button id="reset" class="reset">重置</button>
+        </div>
+        <div class="atlas-layout"><div><p class="atlas-hint">每颗星对应一张谱面。点击查看，方向键可逐张浏览。</p>
+          <div class="chart-legend atlas-legend"><span><i class="swatch gold"></i>金冠</span><span><i class="swatch silver"></i>银冠</span><span><i class="swatch rainbow"></i>虹冠</span><span><i class="swatch failed"></i>已玩未通关</span><span><i class="swatch none"></i>无记录</span></div>
+          <div id="stars" class="stars" role="group" aria-label="谱面星点"></div></div>
           <aside id="song-detail" class="song-detail" aria-label="选中谱面详情" aria-live="polite"></aside></div>
       </section>
-      <section class="chapter" id="tiers" aria-labelledby="tiers-title"><div class="heading"><div><p class="rubric">★10 通关进度</p><h2 id="tiers-title">难度分档阶梯</h2></div><span>通关 / 收录</span></div><div id="tier-list" class="tier-list"></div></section>
+      <section class="chapter" id="tiers" aria-labelledby="tiers-title"><div class="heading"><div><p class="rubric">★10 通关进度</p><h2 id="tiers-title">难度分档阶梯</h2></div><span>点击档位查看谱面 · 通关 / 收录</span></div><div id="tier-list" class="tier-list"></div></section>
       <section class="chapter" id="crowns" aria-labelledby="crowns-title"><div class="heading"><div><p class="rubric">全良与全连</p><h2 id="crowns-title">金冠荣誉墙</h2></div><span id="crown-count"></span></div><ul class="crown-wall" id="crown-wall"></ul></section>
     </div>
   </main>
